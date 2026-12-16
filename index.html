@@ -233,6 +233,7 @@ nav a[aria-current]::before, nav a:hover::before { width: 26px; background: var(
 @media (max-width: 600px) { .newslist li { grid-template-columns: 62px minmax(0,1fr); column-gap: 10px; font-size: 14.5px } .newslist time { font-size: 13px } }
 
 /* Selected papers: one row each, with an icon. */
+.more-papers { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 560 }
 #papers .heading { margin-bottom: 0 }
 article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 21px 0; row-gap: 5px }
 .glyph { grid-row: span 2 }
@@ -357,73 +358,87 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
       <path class="accent" d="M37 7.5v7M33.5 11h7"/>
     </symbol>
     <symbol id="i-RLVR" viewBox="0 0 48 48">
-      <!-- Picking training prompts from single rollouts, then the reward loop -->
-      <rect class="sheet" x="3" y="6" width="22" height="9" rx="2"/>
-      <rect class="tint accent" x="3" y="19" width="22" height="9" rx="2"/>
-      <rect class="sheet" x="3" y="32" width="22" height="9" rx="2"/>
-      <path d="M7 10.5h13M7 36.5h13"/>
-      <path class="accent" d="M7 23.5h13M29 23.5h7a7 7 0 1 0-7-7"/>
-      <path class="accent" d="m26 13.5 3 3 3-3"/>
-      <circle class="sheet accent" cx="37" cy="36" r="7.5"/>
-      <path class="accent" d="m33.4 36 2.5 2.5 4.6-4.7"/>
+      <!-- A rollout selected by its hidden-state trace and verified reward -->
+      <rect class="sheet" x="3" y="5" width="21" height="10" rx="2.5"/>
+      <rect class="tint accent" x="3" y="18.5" width="21" height="11" rx="2.5"/>
+      <rect class="sheet" x="3" y="33" width="21" height="10" rx="2.5"/>
+      <path d="m7 11 4-2 4 2 5-1M7 39l4-1 4 1 5-3"/>
+      <g class="accent">
+        <path d="m7 25 3.5-1 3-2.5 3 4.9L20 23M24 24h3.5a8.5 8.5 0 1 0 2.5-6m0-5v5h5"/>
+        <path d="m32.5 24.2 2.5 2.6 5-5.1"/>
+      </g>
     </symbol>
     <symbol id="i-EvoGraph" viewBox="0 0 48 48">
-      <!-- A knowledge hypergraph that grows a new node -->
-      <path class="tint" d="M5 27c-2-10 9-18 18-14 6 2.6 14 9 10 17-4 8-26 7-28-3Z"/>
-      <path d="m12 28 10-10 10 10M22 18l13-10M32 28l8 8"/>
-      <circle class="sheet" cx="12" cy="28" r="3.4"/>
-      <circle class="sheet" cx="22" cy="18" r="3.4"/>
-      <circle class="sheet" cx="32" cy="28" r="3.4"/>
-      <circle class="sheet" cx="35" cy="8" r="3.4"/>
-      <circle class="accent solid" cx="40" cy="36" r="3.6"/>
-      <path class="accent" stroke-dasharray="2 3" d="M40 36c-6 4-16 6-24 2"/>
+      <!-- Growth of a knowledge hypergraph and retrieval of a new node -->
+      <path class="tint" d="M3.5 19C3.5 10 14 5 22 5c6 0 9 5 9 12 0 9-9 21-18 21-8 0-9.5-8-9.5-19Z"/>
+      <path d="m11 17 11-4-9 17Zm11-4 11 17H13"/>
+      <circle class="sheet" cx="11" cy="17" r="3.3"/>
+      <circle class="sheet" cx="22" cy="13" r="3.3"/>
+      <circle class="sheet" cx="13" cy="30" r="3.3"/>
+      <path class="accent" d="M33.5 6.5q7 3 7.5 11m-5-3 5 3 3.5-5"/>
+      <circle class="sheet accent" cx="33" cy="30" r="9"/>
+      <circle class="accent solid" cx="33" cy="30" r="2.6"/>
+      <path class="accent" d="m39.5 36.5 5 5"/>
     </symbol>
     <symbol id="i-Lumina" viewBox="0 0 48 48">
-      <!-- One model that writes text and paints images from noise -->
-      <rect class="sheet" x="4" y="4" width="26" height="26" rx="3"/>
-      <path class="accent" d="m7 26 8-9 6 6 4-4 5 5"/>
-      <circle class="accent solid" cx="22" cy="11" r="2.4"/>
-      <path class="solid" d="M9 9h.01M13 12h.01M8 15h.01M26 24h.01M20 6h.01"/>
-      <path class="tint" d="M21 30h21q3 0 3 3v8q0 3-3 3H29l-5 3v-3h-3q-3 0-3-3v-8q0-3 3-3Z"/>
-      <path d="M24 35.5h15M24 39.5h9"/>
+      <!-- Discrete tokens resolving into an image and a reply -->
+      <path class="tint" d="M19 7h12q4 0 4 4v18q0 4-4 4H8q-4 0-4-4V21"/>
+      <path class="solid" d="M4 5h2v2H4Zm8 2h2v2h-2Zm-6 7h2v2H6Z"/>
+      <path d="m4 28 8-7 4 3 8-9 9 10"/>
+      <path class="accent solid" d="M36.5 3q.8 6.3 7.2 7.1-6.4.8-7.2 7.2-.8-6.4-7.2-7.2Q35.7 9.3 36.5 3Z"/>
+      <path class="sheet accent" d="M22 24h18q4 0 4 4v7q0 4-4 4H30l-6 5v-5h-2q-4 0-4-4v-7q0-4 4-4Z"/>
+      <path class="accent" d="M24 29.5h14M24 34h9"/>
     </symbol>
     <symbol id="i-autoPET" viewBox="0 0 48 48">
-      <!-- Whole-body PET/CT with segmented hotspots -->
-      <circle class="tint" cx="18" cy="8" r="4.6"/>
-      <path class="tint" d="M10 15h16q3 0 3 3v12h-4v14h-6V33h-2v11h-6V30H7V18q0-3 3-3Z"/>
-      <circle class="accent solid" cx="15" cy="21" r="2"/>
-      <circle class="accent solid" cx="22" cy="26" r="1.6"/>
-      <circle class="accent solid" cx="17" cy="38" r="1.4"/>
-      <circle class="sheet accent" cx="38" cy="12" r="7.5"/>
-      <path class="accent" d="M36.5 9.5 38.5 8v8.5"/>
+      <!-- Whole-body scan with focal lesions and first-place medal -->
+      <path d="M4 12V7q0-3 3-3h5M4 36v5q0 3 3 3h5m13 0h5q3 0 3-3v-5"/>
+      <path class="tint" d="M16 13.4a3.8 3.8 0 1 1 4 0v1.1l4.3 1.2q2.1.9 2.4 3.4l.9 8.4q.3 2.5-3.6 1.8l-1.4 10q-.2 1.8-2 1.8h-1L18 30l-1.6 11.1h-1q-1.8 0-2-1.8l-1.4-10q-3.9.7-3.6-1.8l.9-8.4q.3-2.5 2.4-3.4l4.3-1.2Z"/>
+      <path d="m12 29.3.8-7.8m11.2 7.8-.8-7.8"/>
+      <circle class="accent solid" cx="16.4" cy="19.2" r="1.6"/>
+      <circle class="accent solid" cx="19.6" cy="25.2" r="1.4"/>
+      <path class="tint accent" d="m33 16-1.5 10 5.5-3.5 5.5 3.5L41 16Z"/>
+      <circle class="sheet accent" cx="37" cy="12" r="7.7"/>
+      <path class="accent" d="M35 10.2 37.5 8v8m-2.5 0h5"/>
     </symbol>
     <symbol id="i-SAM-MoE" viewBox="0 0 48 48">
-      <!-- A volume routed to a set of experts -->
-      <path d="m14 7 11 6v12l-11 6-11-6V13Z"/>
-      <path d="m3 13 11 6 11-6m-11 6v12" stroke-dasharray="2 3"/>
-      <path class="accent" d="M25 19h5m0-11v22m0-22h4m-4 11h4m-4 11h4"/>
-      <rect class="tint" x="34" y="4" width="11" height="8" rx="2"/>
-      <rect class="tint accent" x="34" y="15" width="11" height="8" rx="2"/>
-      <rect class="tint" x="34" y="26" width="11" height="8" rx="2"/>
-      <circle class="accent solid" cx="14" cy="19" r="1.9"/>
+      <!-- A prompted 3D mask routed to one of three experts -->
+      <path d="m15 10.5 12 6.7v13.6l-12 6.7-12-6.7V17.2Z"/>
+      <path d="m5.8 18.8 1.8 1m14.8 0 1.8-1M15 32.7v1.8"/>
+      <path class="tint accent" d="M9 26c-2.1-5.6 4.3-10.5 8.4-7 1.8 1.5 1.5 3.7 4 5 3.8 2.3.2 7.8-3.6 6.5C14.3 29.3 10.9 31 9 26Z"/>
+      <circle class="accent solid" cx="15" cy="24" r="1.5"/>
+      <path d="M36 10h-4.5v28H36"/>
+      <path class="accent" d="M27 24h9"/>
+      <rect class="sheet" x="36" y="5.5" width="9" height="9" rx="2"/>
+      <rect class="tint accent" x="36" y="19.5" width="9" height="9" rx="2"/>
+      <rect class="sheet" x="36" y="33.5" width="9" height="9" rx="2"/>
     </symbol>
     <symbol id="i-AICity" viewBox="0 0 48 48">
-      <!-- The same vehicle matched across two cameras -->
-      <rect class="sheet" x="3" y="6" width="22" height="16" rx="2.5"/>
-      <rect class="sheet" x="23" y="26" width="22" height="16" rx="2.5"/>
-      <rect class="tint accent" x="8" y="11" width="10" height="7" rx="1.5"/>
-      <rect class="tint accent" x="30" y="31" width="10" height="7" rx="1.5"/>
-      <path class="accent" stroke-dasharray="2 3" d="M18 18c6 2 8 6 12 13"/>
-      <path d="M33 10h9m-9 5h6M6 32h9m-9 5h6"/>
+      <!-- Two traffic cameras tracking the same vehicle -->
+      <g transform="rotate(24 12 10)">
+        <rect class="tint" x="3" y="5" width="11.5" height="10" rx="2"/>
+        <path class="sheet" d="m14.5 8.5 5.5-3v9l-5.5-3Z"/>
+      </g>
+      <g transform="rotate(-24 36 10)">
+        <rect class="tint" x="33.5" y="5" width="11.5" height="10" rx="2"/>
+        <path class="sheet" d="m33.5 8.5-5.5-3v9l5.5-3Z"/>
+      </g>
+      <path class="accent" stroke-dasharray="2 3" d="m12 17.5 4 6m20-6-4 6"/>
+      <path d="M4 30v-5h5m30 0h5v5M4 38v5h5m30 0h5v-5"/>
+      <g class="accent">
+        <path class="solid" d="M13 39h2.5v3H13Zm19.5 0H35v3h-2.5Z"/>
+        <path class="tint" d="m11 33 4.5-6q.8-1.5 2.6-1.5h11.8q1.8 0 2.6 1.5l4.5 6v5q0 1.5-1.5 1.5h-23Q11 39.5 11 38Z"/>
+        <path d="M11 33h26m-22 3.3h2m14 0h2"/>
+      </g>
     </symbol>
     <symbol id="i-ADD-GCN" viewBox="0 0 48 48">
-      <!-- Label nodes linked by a graph built from the image -->
-      <rect class="tint" x="3" y="3" width="28" height="28" rx="3"/>
-      <path class="accent" d="m17 17 19 4M17 17l13 21M36 21l-6 17M36 21l7-11"/>
-      <circle class="sheet" cx="17" cy="17" r="4"/>
-      <circle class="sheet accent" cx="36" cy="21" r="4"/>
-      <circle class="sheet" cx="30" cy="38" r="4"/>
-      <circle class="accent solid" cx="43" cy="10" r="2.6"/>
+      <!-- A graph connecting labels inferred from the scene -->
+      <rect class="sheet" x="4" y="5" width="32" height="26" rx="3"/>
+      <circle class="tint accent" cx="12" cy="13" r="3"/>
+      <path class="tint" d="m4 25 7-5 5 4 8-10 12 12v2q0 3-3 3H7q-3 0-3-3Z"/>
+      <path class="sheet accent" d="m20 31 19-12-3 20Z"/>
+      <circle class="sheet accent" cx="20" cy="31" r="4.5"/>
+      <circle class="tint accent" cx="39" cy="19" r="4.5"/>
+      <circle class="accent solid" cx="36" cy="39" r="3.8"/>
     </symbol>
   </defs>
 </svg>
@@ -486,6 +501,9 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
       </div>
       <p class="note legend">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
       <div id="selected"></div>
+      <button class="more-papers" id="papers-more" type="button" aria-controls="selected" aria-expanded="false" hidden>
+        <span></span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>
+      </button>
       <noscript><p class="note">Papers are listed on <a href="https://scholar.google.com/citations?user=UFBrJOAAAAAJ&amp;hl=en">Google Scholar</a>.</p></noscript>
     </section>
 
@@ -531,6 +549,9 @@ const site = {
 
   // Newest first, dated YYYY.MM. The first `newsVisible` items show; the rest fold away.
   newsVisible: 4,
+
+  // Selected papers shown before "Show all".
+  papersVisible: 6,
   news: [
     { date: "2026.11", html: `<a href="#pub-vidvol">VidVol</a>, on adapting video foundation models to 3D medical image-mask generation, is accepted to AAAI 2027.` },
     { date: "2026.10", html: `<span class="award">Outstanding Paper Award</span> at EMNLP 2026 for <a href="https://aclanthology.org/2026.emnlp-main.1129/">MedQ-Bench</a>, on how MLLMs perceive and describe medical image quality.` },
@@ -641,6 +662,20 @@ const site = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const authors = s => esc(s).replace(/Jin Ye([*†]*)/g, "<b>Jin Ye$1</b>");
+// Long author lists keep the first and last authors, the equal-contribution leads, Jin Ye and the corresponding authors,
+// with "…" for the gaps, as in the CV. Short lists stay whole.
+function shortAuthors(list) {
+  const names = list.split(", ");
+  if (names.length <= 6) return list;
+  const keep = names.map((n, i) => i === 0 || i === names.length - 1 || (n.includes("*") && names.slice(0, i).every(m => m.includes("*")))
+    || n.startsWith("Jin Ye") || n.includes("†") || n === "et al.");
+  const out = [];
+  names.forEach((n, i) => {
+    if (keep[i] && n !== "…") out.push(n);
+    else if (out[out.length - 1] !== "…") out.push("…");
+  });
+  return out.join(", ").replace(", …, et al.", ", et al.");
+}
 const arrow = '<svg class="arrow out" aria-hidden="true"><use href="#out"/></svg>';
 
 $("seek").textContent = site.seeking;
@@ -669,17 +704,29 @@ const row = p => {
   const res = resources(p);
   return `<article id="pub-${p.id}">
     <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${p.icon}"/></svg>
-    <div><h3>${title}</h3><p class="authors">${authors(p.authors)}</p></div>
+    <div><h3>${title}</h3><p class="authors">${authors(shortAuthors(p.authors))}</p></div>
     <div class="meta"><span class="venue">${esc(p.venue)}</span>${p.award ? `<span class="honor">${esc(p.award)}</span>` : ""}${p.note ? `<span class="pnote">${esc(p.note)}</span>` : ""}${res ? `<span class="resources">${res}</span>` : ""}</div>
   </article>`;
 };
-$("selected").innerHTML = site.publications.filter(p => p.selected).sort((a, b) => a.rank - b.rank).map(row).join("");
+const picked = site.publications.filter(p => p.selected).sort((a, b) => a.rank - b.rank);
+$("selected").innerHTML = picked.map((p, i) => row(p).replace("<article", `<article${i >= site.papersVisible ? " hidden" : ""}`)).join("");
+if (picked.length > site.papersVisible) {
+  const btn = $("papers-more"), label = open => open ? "Show fewer" : `Show all ${picked.length} papers`;
+  btn.hidden = false; btn.firstElementChild.textContent = label(false);
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "false";
+    btn.setAttribute("aria-expanded", String(open));
+    btn.firstElementChild.textContent = label(open);
+    [...$("selected").children].slice(site.papersVisible).forEach(a => a.hidden = !open);
+  });
+}
 
 // Links like #pub-vidvol scroll to that paper.
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#pub-"]'); if (!a) return;
   const el = $(a.getAttribute("href").slice(1)); if (!el) return;
   e.preventDefault();
+  if (el.hidden) $("papers-more").click();
   el.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
