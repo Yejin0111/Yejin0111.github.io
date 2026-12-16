@@ -107,8 +107,6 @@ section + section { margin-top: var(--spacing) }
 .bullets { display: grid; row-gap: 9px; font-size: 15px; line-height: 1.55 }
 .bullets li { position: relative; padding-left: 19px; text-wrap: pretty }
 .bullets li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--bullet) }
-#newslist b { font-weight: 580 }
-#newslist a { font-weight: 510 }
 /* Publications */
 article { display: grid; align-items: start; column-gap: 18px; scroll-margin-top: 20px }
 article + article { border-top: 1px solid color-mix(in srgb, var(--rule) 68%, transparent) }
@@ -218,12 +216,21 @@ nav a::before { content: ""; flex: none; width: 14px; height: 1.5px; background:
 nav a[aria-current]::before, nav a:hover::before { width: 26px; background: var(--accent) }
 @media (max-width: 900px) { nav a::before { display: none } }
 
-/* Theme switch: Auto follows the system. */
-.theme { display: inline-flex; margin-top: 26px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule) }
-.theme button { font-size: 12.5px; font-weight: 510; color: var(--muted); padding: 3px 11px; border-radius: 999px }
-.theme button:hover { color: var(--ink); text-decoration: none }
-.theme button[aria-pressed="true"] { color: var(--ink); background: var(--band) }
-@media (max-width: 900px) { .theme { margin-top: 14px } }
+/* Theme switch, top right: Auto (follows the system) → Light → Dark. */
+.theme { position: fixed; top: 18px; right: 20px; z-index: 5; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%; color: var(--muted); background: color-mix(in srgb, var(--paper) 85%, transparent); box-shadow: inset 0 0 0 1px var(--rule) }
+.theme:hover { color: var(--ink) }
+.theme svg { width: 18px; height: 18px; display: none }
+.theme svg.on { display: block }
+@media (max-width: 900px) { .theme { position: absolute; top: 14px; right: 14px } }
+
+/* News: date in its own column, every line the same shape. */
+.newslist { display: grid; row-gap: 9px; font-size: 15px; line-height: 1.55 }
+.newslist li { display: grid; grid-template-columns: 74px minmax(0,1fr); column-gap: 14px; text-wrap: pretty }
+.newslist time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 1px }
+.newslist b { font-weight: 580 }
+.newslist a { font-weight: 510 }
+@media (max-width: 600px) { .newslist li { grid-template-columns: 62px minmax(0,1fr); column-gap: 10px; font-size: 14.5px } .newslist time { font-size: 13px } }
 
 /* Selected papers: one row each, with an icon. */
 #papers .heading { margin-bottom: 0 }
@@ -233,7 +240,6 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
 .resources::before { content: "·"; color: var(--muted) }
 .award { color: var(--award); font-weight: 580 }
 .contributions .yr { color: var(--muted) }
-#newslist .when { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: 8px }
 #exp .what { margin-top: 2px; font-size: 14px; color: var(--text) }
 @media (max-width: 600px) {
   h2 { font-size: 19px; gap: 12px }
@@ -421,6 +427,11 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
     </symbol>
   </defs>
 </svg>
+<button class="theme" id="theme" type="button" aria-label="Colour theme">
+  <svg viewBox="0 0 24 24" aria-hidden="true" data-t="auto"><circle cx="12" cy="12" r="8"/><path class="solid" d="M12 4a8 8 0 0 1 0 16z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" data-t="light"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true" data-t="dark"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+</button>
 <div class="page">
   <aside aria-label="Profile and contact">
     <div class="identity">
@@ -448,9 +459,6 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
       <a href="#experience">Experience</a>
       <a href="#awards"><span>Awards<span class="extended"> &amp; service</span></span></a>
     </nav>
-    <div class="theme" role="group" aria-label="Colour theme">
-      <button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button>
-    </div>
   </aside>
 
   <main>
@@ -466,7 +474,7 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
           <span>All news</span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>
         </button>
       </div>
-      <ul class="bullets" id="newslist"></ul>
+      <ul class="newslist" id="newslist"></ul>
     </section>
 
     <section id="papers">
@@ -521,24 +529,25 @@ const site = {
     `My work has 4,100+ citations (h-index 30), with papers in <i>Nature Cancer</i>, <i>Nature Machine Intelligence</i>, ICML, NeurIPS, CVPR and EMNLP, and first places in seven international challenges.`
   ],
 
-  // Newest first. The first `newsVisible` items show; the rest fold away.
+  // Newest first, dated YYYY.MM. The first `newsVisible` items show; the rest fold away.
   newsVisible: 4,
   news: [
-    { date: "2026", html: `<a href="#pub-vidvol">VidVol</a>, on adapting video foundation models to 3D medical image-mask generation, is accepted to AAAI 2027.` },
-    { date: "2026", html: `Joined TikTok Trust and Safety in Sydney as a Research Intern.` },
-    { date: "2026", html: `<span class="award">Outstanding Paper Award</span> at EMNLP 2026 for <a href="https://aclanthology.org/2026.emnlp-main.1129/">MedQ-Bench</a>, on how MLLMs perceive and describe medical image quality.` },
-    { date: "2026", html: `<a href="https://www.nature.com/articles/s43018-026-01220-4">SlideChat</a>, our generative AI assistant for whole-slide pathology, is published in <i>Nature Cancer</i>.` },
-    { date: "2026", html: `MedVTok, a general-purpose medical visual tokenizer, is accepted to NeurIPS 2026.` },
-    { date: "2026", html: `Two papers accepted to ECCV 2026 on benchmarking medical MLLMs: MedQ-Deg and MMBU.` },
-    { date: "2026", html: `Two papers accepted to ICML 2026: training-free data selection for RLVR, and UniMedVL.` },
-    { date: "2026", html: `Two papers accepted to CVPR 2026: EvoGraph-R1 and virtual full-stack brain MRI scanning.` },
-    { date: "2026", html: `One paper accepted to ICLR 2026, and MedSegAgent to IEEE JBHI.` },
-    { date: "2025", html: `GMAI-VL and the GMAI-VL-5.5M dataset are accepted to AAAI 2026.` },
-    { date: "2025", html: `We are organising the <a href="https://era-ai-biomed.github.io/GAIA/">GAIA workshop</a> on generative AI for biomedical image analysis at ICCV 2025.` },
-    { date: "2025", html: `Four papers accepted to MICCAI 2025, including two first-author papers on MS lesion segmentation and polyp segmentation; OphCLIP accepted to ICCV 2025.` },
-    { date: "2025", html: `Two papers accepted to CVPR 2025: interactive medical image segmentation with IMed-361M, and SlideChat.` },
-    { date: "2024", html: `The <a href="https://www.codabench.org/competitions/4779/">Fetal Ultrasound Grand Challenge</a> launches at ISBI 2025.` },
-    { date: "2024", html: `GMAI-MMBench, a benchmark for medical multimodal LLMs that I led, is accepted to NeurIPS 2024.` }
+    { date: "2026.11", html: `<a href="#pub-vidvol">VidVol</a>, on adapting video foundation models to 3D medical image-mask generation, is accepted to AAAI 2027.` },
+    { date: "2026.10", html: `<span class="award">Outstanding Paper Award</span> at EMNLP 2026 for <a href="https://aclanthology.org/2026.emnlp-main.1129/">MedQ-Bench</a>, on how MLLMs perceive and describe medical image quality.` },
+    { date: "2026.09", html: `<a href="https://www.nature.com/articles/s43018-026-01220-4">SlideChat</a>, our generative AI assistant for whole-slide pathology, is published in <i>Nature Cancer</i>.` },
+    { date: "2026.09", html: `MedVTok, a general-purpose medical visual tokenizer, is accepted to NeurIPS 2026.` },
+    { date: "2026.08", html: `Joined TikTok Trust and Safety in Sydney as a Research Intern.` },
+    { date: "2026.06", html: `Two papers accepted to ECCV 2026 on benchmarking medical MLLMs: MedQ-Deg and MMBU.` },
+    { date: "2026.04", html: `Two papers accepted to ICML 2026: training-free data selection for RLVR, and UniMedVL.` },
+    { date: "2026.03", html: `<a href="https://github.com/uni-medical/MedSegAgent">MedSegAgent</a>, a multi-agent system for instructive medical image segmentation, is accepted to IEEE JBHI.` },
+    { date: "2026.02", html: `Two papers accepted to CVPR 2026: EvoGraph-R1 and virtual full-stack brain MRI scanning.` },
+    { date: "2026.01", html: `One paper accepted to ICLR 2026, on interpretable visual concept learning.` },
+    { date: "2025.11", html: `GMAI-VL and the GMAI-VL-5.5M dataset are accepted to AAAI 2026.` },
+    { date: "2025.06", html: `We are organising the <a href="https://era-ai-biomed.github.io/GAIA/">GAIA workshop</a> on generative AI for biomedical image analysis at ICCV 2025.` },
+    { date: "2025.06", html: `Four papers accepted to MICCAI 2025, including two first-author papers on MS lesion segmentation and polyp segmentation; OphCLIP accepted to ICCV 2025.` },
+    { date: "2025.02", html: `Two papers accepted to CVPR 2025: interactive medical image segmentation with IMed-361M, and SlideChat.` },
+    { date: "2025.01", html: `The <a href="https://www.codabench.org/competitions/4779/">Fetal Ultrasound Grand Challenge</a> launches at ISBI 2025.` },
+    { date: "2024.09", html: `GMAI-MMBench, a benchmark for medical multimodal LLMs that I led, is accepted to NeurIPS 2024.` }
   ],
 
 
@@ -638,13 +647,9 @@ $("seek").textContent = site.seeking;
 $("bio").innerHTML = site.bio.map(p => `<p>${p}</p>`).join("");
 $("updated").textContent = `Updated ${site.lastUpdated}`;
 
-// News: the newest few show; the rest fold away. A year label appears where the year changes.
-let lastYear = null;
-$("newslist").innerHTML = site.news.map((n, i) => {
-  const when = n.date !== lastYear ? `<span class="when">${n.date}</span>` : "";
-  lastYear = n.date;
-  return `<li${i >= site.newsVisible ? " hidden" : ""}>${when}${n.html}</li>`;
-}).join("");
+// News: the newest few show; the rest fold away.
+$("newslist").innerHTML = site.news.map((n, i) =>
+  `<li${i >= site.newsVisible ? " hidden" : ""}><time>${n.date}</time><span>${n.html}</span></li>`).join("");
 if (site.news.length > site.newsVisible) {
   const btn = $("more");
   btn.hidden = false;
@@ -684,16 +689,17 @@ $("exp").innerHTML = site.experience.map(x => `<li><span class="period">${x.when
 $("award-list").innerHTML = site.awards.map(a => `<li>${a}</li>`).join("");
 $("service-list").innerHTML = site.service.map(a => `<li>${a}</li>`).join("");
 
-// Theme switch. "auto" clears the choice so the page follows the system again.
-const themeButtons = [...document.querySelectorAll(".theme button")];
+// Theme switch: Auto (follows the system) → Light → Dark. Auto clears the saved choice.
+const themes = ["auto", "light", "dark"], themeLabel = { auto: "Theme: follows the system", light: "Theme: light", dark: "Theme: dark" };
 function setTheme(t, save) {
   if (t === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
-  themeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  $("theme").querySelectorAll("svg").forEach(svg => svg.classList.toggle("on", svg.dataset.t === t));
+  $("theme").title = $("theme").ariaLabel = themeLabel[t];
   if (save) try { t === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch (_) {}
 }
 setTheme(document.documentElement.dataset.theme || "auto", false);
-themeButtons.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t, true)));
+$("theme").addEventListener("click", () => setTheme(themes[(themes.indexOf(document.documentElement.dataset.theme || "auto") + 1) % 3], true));
 
 // Keep the left navigation in sync, including short sections at the end of the page.
 const nav = [...document.querySelectorAll("nav a")];
