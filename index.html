@@ -6,11 +6,13 @@
 <title>Jin Ye</title>
 <meta name="description" content="Jin Ye, PhD candidate at Monash University and Research Intern at TikTok, working on foundation models for medical imaging.">
 <link rel="icon" href="images/avatar.jpg">
+<script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (_) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
 <style>
-/* Colours: white paper, vermilion accent, lilac details, midnight ink. Always light. */
+/* Colours: white paper, vermilion accent, lilac details, midnight ink.
+   Dark mode follows the system unless the visitor picks Light or Dark (data-theme). */
 :root {
   color-scheme: light;
   --paper: #ffffff; --ink: #14112e; --text: #1d1a2c; --muted: #55546a; --rule: #e4e1ef; --wash: #f7f5ff;
@@ -22,6 +24,20 @@
   --spacing: 54px;
   --column: 718px;
   --profile: 294px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --paper: #121114; --ink: #fbf9fc; --text: #e9e6ee; --muted: #a9a6b6; --rule: #2f2d38; --wash: #1d1a26;
+  --green: #84b8a2; --award: #cdb4e6;
+  --accent: #ef8a74; --bullet: #c77867; --pen: #dcd6e6; --tint: #4a2b2a; --lilac: #6f6590; --band: #231f2e;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121114; --ink: #fbf9fc; --text: #e9e6ee; --muted: #a9a6b6; --rule: #2f2d38; --wash: #1d1a26;
+  --green: #84b8a2; --award: #cdb4e6;
+  --accent: #ef8a74; --bullet: #c77867; --pen: #dcd6e6; --tint: #4a2b2a; --lilac: #6f6590; --band: #231f2e;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -201,6 +217,13 @@ h2::before { content: ""; flex: none; width: 4px; height: 19px; border-radius: 2
 nav a::before { content: ""; flex: none; width: 14px; height: 1.5px; background: var(--rule); transition: width .18s, background .15s }
 nav a[aria-current]::before, nav a:hover::before { width: 26px; background: var(--accent) }
 @media (max-width: 900px) { nav a::before { display: none } }
+
+/* Theme switch: Auto follows the system. */
+.theme { display: inline-flex; margin-top: 26px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule) }
+.theme button { font-size: 12.5px; font-weight: 510; color: var(--muted); padding: 3px 11px; border-radius: 999px }
+.theme button:hover { color: var(--ink); text-decoration: none }
+.theme button[aria-pressed="true"] { color: var(--ink); background: var(--band) }
+@media (max-width: 900px) { .theme { margin-top: 14px } }
 
 /* Selected papers: one row each, with an icon. */
 #papers .heading { margin-bottom: 0 }
@@ -425,6 +448,9 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
       <a href="#experience">Experience</a>
       <a href="#awards"><span>Awards<span class="extended"> &amp; service</span></span></a>
     </nav>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button>
+    </div>
   </aside>
 
   <main>
@@ -657,6 +683,17 @@ $("exp").innerHTML = site.experience.map(x => `<li><span class="period">${x.when
   <div><strong>${esc(x.org)}</strong><p class="role">${esc(x.role)}</p>${x.text ? `<p class="what">${esc(x.text)}</p>` : ""}</div></li>`).join("");
 $("award-list").innerHTML = site.awards.map(a => `<li>${a}</li>`).join("");
 $("service-list").innerHTML = site.service.map(a => `<li>${a}</li>`).join("");
+
+// Theme switch. "auto" clears the choice so the page follows the system again.
+const themeButtons = [...document.querySelectorAll(".theme button")];
+function setTheme(t, save) {
+  if (t === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = t;
+  themeButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  if (save) try { t === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch (_) {}
+}
+setTheme(document.documentElement.dataset.theme || "auto", false);
+themeButtons.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t, true)));
 
 // Keep the left navigation in sync, including short sections at the end of the page.
 const nav = [...document.querySelectorAll("nav a")];
