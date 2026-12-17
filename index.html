@@ -111,11 +111,6 @@ section + section { margin-top: var(--spacing) }
 article { display: grid; align-items: start; column-gap: 18px; scroll-margin-top: 20px }
 article + article { border-top: 1px solid color-mix(in srgb, var(--rule) 68%, transparent) }
 article:target { background-color: var(--wash); box-shadow: 10px 0 var(--wash), -10px 0 var(--wash) }
-.glyph { width: 46px; height: 46px; margin-top: 1px; color: var(--pen); stroke-width: 1.8 }
-.sheet { fill: var(--paper) }
-.tint { fill: var(--tint) }
-.accent { color: var(--accent) }
-.solid { fill: currentColor }
 article h3 { text-wrap: balance }
 article h3 a { color: inherit }
 article h3 a:hover { color: var(--accent); text-decoration: none }
@@ -184,7 +179,6 @@ footer a { white-space: nowrap }
   .bullets { font-size: 14.5px }
   .bullets li { padding-left: 16px }
   .bullets li::before { left: 1px; width: 4px; height: 4px }
-  .glyph { width: 38px; height: 38px; margin-top: 2px }
   h3 { font-size: 15px }
   .authors,.meta { font-size: 13px }
   .resources a { min-height: 28px }
@@ -232,11 +226,22 @@ nav a[aria-current]::before, nav a:hover::before { width: 26px; background: var(
 .newslist a { font-weight: 510 }
 @media (max-width: 600px) { .newslist li { grid-template-columns: 62px minmax(0,1fr); column-gap: 10px; font-size: 14.5px } .newslist time { font-size: 13px } }
 
-/* Selected papers: one row each, with an icon. */
+/* Selected papers: one row each, led by the paper's framework figure (a venue badge on phones). */
 .more-papers { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 560 }
 #papers .heading { margin-bottom: 0 }
-article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 21px 0; row-gap: 5px }
-.glyph { grid-row: span 2 }
+article { grid-template-columns: 156px minmax(0,1fr); column-gap: 22px; padding: 21px 0; row-gap: 5px }
+.thumb { grid-row: span 2; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 156px; height: 98px; margin-top: 2px; padding: 6px; border-radius: 6px; background: #fff; border: 1px solid var(--rule); overflow: hidden }
+.thumb img { display: block; max-width: 100%; max-height: 100%; object-fit: contain }
+a.thumb:hover { border-color: var(--accent) }
+.badge { display: none }
+@media (max-width: 600px) {
+  .thumb, .venue.dup { display: none }
+  .badge { grid-row: span 2; display: grid; width: 56px; margin-top: 3px; padding: 5px 0 4px; border-radius: 5px; text-align: center; background: var(--tint); color: var(--accent); line-height: 1.15 }
+  .badge b { font-size: 10.5px; font-weight: 680; letter-spacing: .01em }
+  .badge small { font-size: 10.5px; font-weight: 520; opacity: .8; font-variant-numeric: tabular-nums }
+  .badge.journal { background: var(--band); color: var(--pen) }
+  .meta > .venue.dup:first-child + .resources::before { content: none }
+}
 .meta { grid-column: 2 }
 .resources::before { content: "·"; color: var(--muted) }
 .award { color: var(--award); font-weight: 580 }
@@ -245,7 +250,7 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
 @media (max-width: 600px) {
   h2 { font-size: 19px; gap: 12px }
   h2::before { height: 17px }
-  article { grid-template-columns: 38px minmax(0,1fr); gap: 5px 13px; padding: 17px 0 }
+  article { grid-template-columns: 56px minmax(0,1fr); gap: 5px 13px; padding: 17px 0 }
   .meta { align-items: center; gap: 1px 10px }
   .resources { gap: 12px }
   .resources::before { display: none }
@@ -267,178 +272,6 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
     </symbol>
     <symbol id="up" viewBox="0 0 16 16">
       <path d="M8 14V2m-5 5 5-5 5 5"/>
-    </symbol>
-    <symbol id="i-RadWorld" viewBox="0 0 48 48">
-      <!-- Generated tomographic slices -->
-      <path class="tint" d="m3.5 30.5 18-10 18 10-18 10z"/>
-      <path class="sheet" d="m3.5 23.5 18-10 18 10-18 10z"/>
-      <path class="tint" d="m3.5 16.5 18-10 18 10-18 10z"/>
-      <g class="accent">
-        <ellipse cx="21.5" cy="16.5" rx="8.8" ry="4.6"/>
-        <path d="m17 16.5 2.5 1.4 4-2.7 2.5 1.4"/>
-        <path class="solid" d="M38 2.7q.7 5.9 6.7 6.6-6 .8-6.7 6.7-.8-5.9-6.7-6.7 5.9-.7 6.7-6.6Z"/>
-      </g>
-    </symbol>
-    <symbol id="i-VidVol" viewBox="0 0 48 48">
-      <!-- A video frame and its paired volume and mask -->
-      <rect class="tint" x="3" y="7" width="31" height="24" rx="4"/>
-      <path class="accent solid" d="m13 13.8 9 5.2-9 5.2z"/>
-      <rect class="sheet" x="21" y="19" width="18" height="18" rx="3"/>
-      <rect class="sheet" x="26" y="24" width="18" height="18" rx="3"/>
-      <path class="tint accent" d="M31 34c.2-4.9 5.6-6.6 7.7-3.4 2.5 3.7-1.4 4.8-2.6 6-2 1.7-5.3.7-5.1-2.6Z"/>
-    </symbol>
-    <symbol id="i-MedQ-Bench" viewBox="0 0 48 48">
-      <!-- A quality check in a viewfinder -->
-      <path d="M4 15v-5q0-3 3-3h5m19 0h5q3 0 3 3v5M4 30v5q0 3 3 3h5"/>
-      <path class="tint" d="M5 22.5Q21.5 2 38 22.5 21.5 43 5 22.5Z"/>
-      <circle class="sheet accent" cx="21.5" cy="22.5" r="5.7"/>
-      <circle class="accent solid" cx="21.5" cy="22.5" r="1.6"/>
-      <circle class="sheet accent" cx="36" cy="34.5" r="8.5"/>
-      <path class="accent" d="m32 34.5 2.8 2.8 5.4-5.6"/>
-    </symbol>
-    <symbol id="i-SlideChat" viewBox="0 0 48 48">
-      <!-- A tissue slide and a speech bubble -->
-      <g transform="rotate(30 18 25)">
-        <rect class="sheet" x="9.5" y="6" width="17" height="37" rx="2.5"/>
-        <path class="tint" d="M9.5 34h17v6.5Q26.5 43 24 43H12q-2.5 0-2.5-2.5Z"/>
-        <path class="tint accent" d="M14 17c2.5-4.3 7.9-1.7 8.3 2.6.3 3.8-4 2.2-3.3 6.1.6 3.7-5.7 3.3-5.3-1 .4-3.1-1.6-4.2.3-7.7Z"/>
-      </g>
-      <path class="sheet accent" d="M25 5h15q4 0 4 4v9q0 4-4 4h-7l-5.5 5v-5H25q-4 0-4-4V9q0-4 4-4Z"/>
-      <path class="accent" d="M27 11.5h11m-11 4.5h7"/>
-    </symbol>
-    <symbol id="i-GMAI-VL" viewBox="0 0 48 48">
-      <!-- Paired visual and language data -->
-      <rect class="sheet" x="4" y="7" width="31" height="26" rx="3"/>
-      <circle class="tint accent" cx="13.5" cy="15" r="3"/>
-      <path d="M9 27h20M9 27l6-5 4 3 7-9 4 5"/>
-      <path class="tint accent" d="M21 24h23v14.5c0 5.7-23 5.7-23 0Z"/>
-      <path class="accent" d="M21 31c0 5.7 23 5.7 23 0"/>
-      <ellipse class="sheet accent" cx="32.5" cy="24" rx="11.5" ry="4.3"/>
-    </symbol>
-    <symbol id="i-GMAI-MMBench" viewBox="0 0 48 48">
-      <!-- Modalities across benchmark tasks -->
-      <rect class="tint" x="5" y="5" width="15" height="15" rx="3"/>
-      <rect x="26" y="5" width="15" height="15" rx="3"/>
-      <rect x="5" y="26" width="15" height="15" rx="3"/>
-      <path class="accent" d="M9 12.5h7m-3.5-3.5v7m17-1 3 1 4-6M9 35l3-4 4 5"/>
-      <path class="accent solid" d="M26 41v-6h2.5v6Zm6.5 0V30H35v11Zm6.5 0V25h2.5v16Z"/>
-    </symbol>
-    <symbol id="i-SAM-Med3D" viewBox="0 0 48 48">
-      <!-- Segment inside a volume, selected by a point prompt -->
-      <path d="m21 4 17 9.5v19L21 42 4 32.5v-19Z"/>
-      <path d="m4 13.5 17 9.3 17-9.3m-17 9.3V42" stroke-dasharray="2 3"/>
-      <path class="tint accent" d="M13 25c-3-7 5.1-14 10.8-9.9 2.3 1.7 2.6 4.6 5.7 6.2 5.6 3.1.8 11.3-4.9 9.5-5.7-1.9-8.9.3-11.6-5.8Z"/>
-      <circle class="accent solid" cx="21" cy="22.5" r="1.9"/>
-      <path class="sheet" d="m30 27 14 6-6 2.4-2 6.1Z"/>
-    </symbol>
-    <symbol id="i-SAM-Med2D" viewBox="0 0 48 48">
-      <!-- The same point prompt on a plane -->
-      <rect x="4" y="6" width="34" height="34" rx="3"/>
-      <path class="tint accent" d="M13 14c4-4 7.3 1 10.7 1 5.7 0 10.3 5.6 6.2 10.6-2.6 3.1-5.3 2-7.6 5.8C19 37 8 33.6 12 25.6c2.9-5.7-2.9-7 .9-11.6Z"/>
-      <circle class="accent solid" cx="21" cy="22.5" r="1.9"/>
-      <path class="sheet" d="m30 27 14 6-6 2.4-2 6.1Z"/>
-    </symbol>
-    <symbol id="i-STU-Net" viewBox="0 0 48 48">
-      <!-- U-Net encoder, bottleneck, decoder and skip connections -->
-      <path d="M7 19v5h7v11h20V24h7v-5"/>
-      <path class="accent" stroke-dasharray="2 3" d="M15 13h18M21 25h6"/>
-      <rect class="tint" x="3" y="5" width="8" height="15" rx="1.3"/>
-      <rect class="tint" x="37" y="5" width="8" height="15" rx="1.3"/>
-      <rect class="sheet" x="10" y="20" width="8" height="10" rx="1.3"/>
-      <rect class="sheet" x="30" y="20" width="8" height="10" rx="1.3"/>
-      <rect class="tint accent" x="19" y="32" width="10" height="8" rx="1.3"/>
-    </symbol>
-    <symbol id="i-CIB" viewBox="0 0 48 48">
-      <!-- New lesion on a follow-up axial brain scan -->
-      <path class="tint" d="M21 5C11 5 4 16 4 25c0 10 7 18 17 18s17-8 17-18C38 16 31 5 21 5Z"/>
-      <path class="sheet" d="M21 12C18 6 11 14 11 18 6 21 8 31 12 32c1 5 7 9 9 4 3 5 10 0 10-5 4-2 4-10 0-13 0-4-7-12-10-6Z"/>
-      <path d="M21 12v24m-6-15q6 2 6 6 0-4 6-6m-11 9 2-2"/>
-      <circle class="accent solid" cx="27" cy="29" r="2.4"/>
-      <circle class="sheet accent" cx="37" cy="11" r="7.6"/>
-      <path class="accent" d="M37 7.5v7M33.5 11h7"/>
-    </symbol>
-    <symbol id="i-RLVR" viewBox="0 0 48 48">
-      <!-- A rollout selected by its hidden-state trace and verified reward -->
-      <rect class="sheet" x="3" y="5" width="21" height="10" rx="2.5"/>
-      <rect class="tint accent" x="3" y="18.5" width="21" height="11" rx="2.5"/>
-      <rect class="sheet" x="3" y="33" width="21" height="10" rx="2.5"/>
-      <path d="m7 11 4-2 4 2 5-1M7 39l4-1 4 1 5-3"/>
-      <g class="accent">
-        <path d="m7 25 3.5-1 3-2.5 3 4.9L20 23M24 24h3.5a8.5 8.5 0 1 0 2.5-6m0-5v5h5"/>
-        <path d="m32.5 24.2 2.5 2.6 5-5.1"/>
-      </g>
-    </symbol>
-    <symbol id="i-EvoGraph" viewBox="0 0 48 48">
-      <!-- Growth of a knowledge hypergraph and retrieval of a new node -->
-      <path class="tint" d="M3.5 19C3.5 10 14 5 22 5c6 0 9 5 9 12 0 9-9 21-18 21-8 0-9.5-8-9.5-19Z"/>
-      <path d="m11 17 11-4-9 17Zm11-4 11 17H13"/>
-      <circle class="sheet" cx="11" cy="17" r="3.3"/>
-      <circle class="sheet" cx="22" cy="13" r="3.3"/>
-      <circle class="sheet" cx="13" cy="30" r="3.3"/>
-      <path class="accent" d="M33.5 6.5q7 3 7.5 11m-5-3 5 3 3.5-5"/>
-      <circle class="sheet accent" cx="33" cy="30" r="9"/>
-      <circle class="accent solid" cx="33" cy="30" r="2.6"/>
-      <path class="accent" d="m39.5 36.5 5 5"/>
-    </symbol>
-    <symbol id="i-Lumina" viewBox="0 0 48 48">
-      <!-- Discrete tokens resolving into an image and a reply -->
-      <path class="tint" d="M19 7h12q4 0 4 4v18q0 4-4 4H8q-4 0-4-4V21"/>
-      <path class="solid" d="M4 5h2v2H4Zm8 2h2v2h-2Zm-6 7h2v2H6Z"/>
-      <path d="m4 28 8-7 4 3 8-9 9 10"/>
-      <path class="accent solid" d="M36.5 3q.8 6.3 7.2 7.1-6.4.8-7.2 7.2-.8-6.4-7.2-7.2Q35.7 9.3 36.5 3Z"/>
-      <path class="sheet accent" d="M22 24h18q4 0 4 4v7q0 4-4 4H30l-6 5v-5h-2q-4 0-4-4v-7q0-4 4-4Z"/>
-      <path class="accent" d="M24 29.5h14M24 34h9"/>
-    </symbol>
-    <symbol id="i-autoPET" viewBox="0 0 48 48">
-      <!-- Whole-body scan with focal lesions and first-place medal -->
-      <path d="M4 12V7q0-3 3-3h5M4 36v5q0 3 3 3h5m13 0h5q3 0 3-3v-5"/>
-      <path class="tint" d="M16 13.4a3.8 3.8 0 1 1 4 0v1.1l4.3 1.2q2.1.9 2.4 3.4l.9 8.4q.3 2.5-3.6 1.8l-1.4 10q-.2 1.8-2 1.8h-1L18 30l-1.6 11.1h-1q-1.8 0-2-1.8l-1.4-10q-3.9.7-3.6-1.8l.9-8.4q.3-2.5 2.4-3.4l4.3-1.2Z"/>
-      <path d="m12 29.3.8-7.8m11.2 7.8-.8-7.8"/>
-      <circle class="accent solid" cx="16.4" cy="19.2" r="1.6"/>
-      <circle class="accent solid" cx="19.6" cy="25.2" r="1.4"/>
-      <path class="tint accent" d="m33 16-1.5 10 5.5-3.5 5.5 3.5L41 16Z"/>
-      <circle class="sheet accent" cx="37" cy="12" r="7.7"/>
-      <path class="accent" d="M35 10.2 37.5 8v8m-2.5 0h5"/>
-    </symbol>
-    <symbol id="i-SAM-MoE" viewBox="0 0 48 48">
-      <!-- A prompted 3D mask routed to one of three experts -->
-      <path d="m15 10.5 12 6.7v13.6l-12 6.7-12-6.7V17.2Z"/>
-      <path d="m5.8 18.8 1.8 1m14.8 0 1.8-1M15 32.7v1.8"/>
-      <path class="tint accent" d="M9 26c-2.1-5.6 4.3-10.5 8.4-7 1.8 1.5 1.5 3.7 4 5 3.8 2.3.2 7.8-3.6 6.5C14.3 29.3 10.9 31 9 26Z"/>
-      <circle class="accent solid" cx="15" cy="24" r="1.5"/>
-      <path d="M36 10h-4.5v28H36"/>
-      <path class="accent" d="M27 24h9"/>
-      <rect class="sheet" x="36" y="5.5" width="9" height="9" rx="2"/>
-      <rect class="tint accent" x="36" y="19.5" width="9" height="9" rx="2"/>
-      <rect class="sheet" x="36" y="33.5" width="9" height="9" rx="2"/>
-    </symbol>
-    <symbol id="i-AICity" viewBox="0 0 48 48">
-      <!-- Two traffic cameras tracking the same vehicle -->
-      <g transform="rotate(24 12 10)">
-        <rect class="tint" x="3" y="5" width="11.5" height="10" rx="2"/>
-        <path class="sheet" d="m14.5 8.5 5.5-3v9l-5.5-3Z"/>
-      </g>
-      <g transform="rotate(-24 36 10)">
-        <rect class="tint" x="33.5" y="5" width="11.5" height="10" rx="2"/>
-        <path class="sheet" d="m33.5 8.5-5.5-3v9l5.5-3Z"/>
-      </g>
-      <path class="accent" stroke-dasharray="2 3" d="m12 17.5 4 6m20-6-4 6"/>
-      <path d="M4 30v-5h5m30 0h5v5M4 38v5h5m30 0h5v-5"/>
-      <g class="accent">
-        <path class="solid" d="M13 39h2.5v3H13Zm19.5 0H35v3h-2.5Z"/>
-        <path class="tint" d="m11 33 4.5-6q.8-1.5 2.6-1.5h11.8q1.8 0 2.6 1.5l4.5 6v5q0 1.5-1.5 1.5h-23Q11 39.5 11 38Z"/>
-        <path d="M11 33h26m-22 3.3h2m14 0h2"/>
-      </g>
-    </symbol>
-    <symbol id="i-ADD-GCN" viewBox="0 0 48 48">
-      <!-- A graph connecting labels inferred from the scene -->
-      <rect class="sheet" x="4" y="5" width="32" height="26" rx="3"/>
-      <circle class="tint accent" cx="12" cy="13" r="3"/>
-      <path class="tint" d="m4 25 7-5 5 4 8-10 12 12v2q0 3-3 3H7q-3 0-3-3Z"/>
-      <path class="sheet accent" d="m20 31 19-12-3 20Z"/>
-      <circle class="sheet accent" cx="20" cy="31" r="4.5"/>
-      <circle class="tint accent" cx="39" cy="19" r="4.5"/>
-      <circle class="accent solid" cx="36" cy="39" r="3.8"/>
     </symbol>
   </defs>
 </svg>
@@ -532,8 +365,8 @@ article { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; padding: 
 // SITE CONTENT — edit this object to update the page. No HTML changes needed.
 // Authors: mark equal contribution with *, corresponding with †. "Jin Ye" is
 // bolded automatically. Only papers with `selected: true` are shown, ordered by
-// `rank`; each needs an `icon` (one of the <symbol id="i-…"> drawings at the top
-// of <body>) and may carry a short `note`. The rest are kept for reference.
+// `rank`; each needs its framework figure at images/pubs/<id>.jpg and may carry
+// a short `note`. The rest are kept for reference.
 // ============================================================================
 const site = {
   lastUpdated: "December 2026",
@@ -574,21 +407,21 @@ const site = {
 
 
   publications: [
-    {"id": "radworld", "selected": true, "rank": 0, "icon": "RadWorld", "topics": ["gen"], "year": 2026, "title": "A World Foundation Model for 3D Tomographic Medical Imaging", "authors": "Jin Ye*, Chenglong Ma*, Lu Zhang*, Yanzhou Su, Jiyao Liu, Wei Li, Yicheng Wu, Zhihao Chen, Yirong Chen, Hongming Shan, Zhaolin Chen, Bohan Zhuang, Yu Qiao, Junjie Zhang, Junjun He†, Jianfei Cai†, Yuanfeng Ji†", "venue": "Under review at Nature Biomedical Engineering", "links": {"Project": "https://yejin0111.github.io/RadWorld-homepage/"}},
-    {"id": "vidvol", "selected": true, "rank": 1, "icon": "VidVol", "topics": ["gen", "seg"], "year": 2026, "title": "Adapting Video Foundation Models for 3D Medical Image-Mask Generation", "authors": "Jin Ye, et al.", "venue": "AAAI 2027", "links": {}},
-    {"id": "iqa", "selected": true, "rank": 3, "icon": "MedQ-Bench", "topics": ["mllm"], "year": 2026, "title": "Can MLLMs Perceive and Describe Medical Image Quality Beyond Scores?", "authors": "Jiyao Liu*, Jinjie Wei*, Wanying Qu, Chenglong Ma, Junzhi Ning, Yunheng Li, Ying Chen, Jiafan Zhang, Pengcheng Chen, Xin Gao, Ming Hu, Xin Wang, Shujian Gao, Dingkang Yang, Zhongying Deng, Jin Ye, Lihao Liu†, Junjun He†, Ningsheng Xu", "venue": "EMNLP 2026", "award": "Outstanding Paper Award", "links": {"Paper": "https://aclanthology.org/2026.emnlp-main.1129/", "Code": "https://github.com/liujiyaoFDU/MedQ-Bench", "Data": "https://huggingface.co/datasets/jiyaoliufd/MedQ-Bench"}},
-    {"id": "slidechat-nc", "selected": true, "rank": 4, "icon": "SlideChat", "topics": ["mllm"], "year": 2026, "title": "SlideChat is a multimodal generative artificial intelligence assistant for whole-slide computational pathology across cancer types", "authors": "Ying Chen*, Chenglong Ma*, Qiongqiong Li, Fang Yan, Yirong Chen, Tianbin Li, Jin Ye, Ming Hu, Yuxiang Lin, Yanjun Li, Guoan Wang, Huihui Xu, Hui Dong, Xiang Wang, Xiaoxiao Xu, Yanyan Zhou, Xia Zhu, Sen Yang, Xiyue Wang, Lu Zhang, Yu Qiao, Rongshan Yu†, Junjun He†, Yuanfeng Ji†", "venue": "Nature Cancer 2026", "links": {"Paper": "https://www.nature.com/articles/s43018-026-01220-4", "Project": "https://uni-medical.github.io/SlideChat.github.io/", "Code": "https://github.com/uni-medical/SlideChat", "Data": "https://huggingface.co/datasets/General-Medical-AI/SlideChat"}},
+    {"id": "radworld", "selected": true, "rank": 0, "topics": ["gen"], "year": 2026, "title": "A World Foundation Model for 3D Tomographic Medical Imaging", "authors": "Jin Ye*, Chenglong Ma*, Lu Zhang*, Yanzhou Su, Jiyao Liu, Wei Li, Yicheng Wu, Zhihao Chen, Yirong Chen, Hongming Shan, Zhaolin Chen, Bohan Zhuang, Yu Qiao, Junjie Zhang, Junjun He†, Jianfei Cai†, Yuanfeng Ji†", "venue": "Under review at Nature Biomedical Engineering", "links": {"Project": "https://yejin0111.github.io/RadWorld-homepage/"}},
+    {"id": "vidvol", "selected": true, "rank": 1, "topics": ["gen", "seg"], "year": 2026, "title": "Adapting Video Foundation Models for 3D Medical Image-Mask Generation", "authors": "Jin Ye, et al.", "venue": "AAAI 2027", "links": {}},
+    {"id": "iqa", "selected": true, "rank": 3, "topics": ["mllm"], "year": 2026, "title": "Can MLLMs Perceive and Describe Medical Image Quality Beyond Scores?", "authors": "Jiyao Liu*, Jinjie Wei*, Wanying Qu, Chenglong Ma, Junzhi Ning, Yunheng Li, Ying Chen, Jiafan Zhang, Pengcheng Chen, Xin Gao, Ming Hu, Xin Wang, Shujian Gao, Dingkang Yang, Zhongying Deng, Jin Ye, Lihao Liu†, Junjun He†, Ningsheng Xu", "venue": "EMNLP 2026", "award": "Outstanding Paper Award", "links": {"Paper": "https://aclanthology.org/2026.emnlp-main.1129/", "Code": "https://github.com/liujiyaoFDU/MedQ-Bench", "Data": "https://huggingface.co/datasets/jiyaoliufd/MedQ-Bench"}},
+    {"id": "slidechat-nc", "selected": true, "rank": 4, "topics": ["mllm"], "year": 2026, "title": "SlideChat is a multimodal generative artificial intelligence assistant for whole-slide computational pathology across cancer types", "authors": "Ying Chen*, Chenglong Ma*, Qiongqiong Li, Fang Yan, Yirong Chen, Tianbin Li, Jin Ye, Ming Hu, Yuxiang Lin, Yanjun Li, Guoan Wang, Huihui Xu, Hui Dong, Xiang Wang, Xiaoxiao Xu, Yanyan Zhou, Xia Zhu, Sen Yang, Xiyue Wang, Lu Zhang, Yu Qiao, Rongshan Yu†, Junjun He†, Yuanfeng Ji†", "venue": "Nature Cancer 2026", "links": {"Paper": "https://www.nature.com/articles/s43018-026-01220-4", "Project": "https://uni-medical.github.io/SlideChat.github.io/", "Code": "https://github.com/uni-medical/SlideChat", "Data": "https://huggingface.co/datasets/General-Medical-AI/SlideChat"}},
     {"id": "medvtok", "topics": ["gen", "mllm"], "year": 2026, "title": "MedVTok: A General-Purpose Medical Visual Tokenizer", "authors": "Chenglong Ma, Yuanfeng Ji, Junzhi Ning, …, Jin Ye, Ming Hu, Junjun He, Hongming Shan", "venue": "NeurIPS 2026", "links": {"Paper": "https://arxiv.org/abs/2610.35842", "Code": "https://github.com/Masaaki-75/medvtok"}},
     {"id": "medq-deg", "topics": ["mllm"], "year": 2026, "title": "MedQ-Deg: A Multidimensional Benchmark for Evaluating MLLMs Across Medical Image Quality Degradations", "authors": "Jiyao Liu, Junzhi Ning, Chenglong Ma, …, Jin Ye, …, Lihao Liu, Junjun He, Ningsheng Xu", "venue": "ECCV 2026", "links": {"Paper": "https://link.springer.com/chapter/10.1007/978-3-032-37035-8_14", "Code": "https://github.com/liujiyaoFDU/MedQ-DEG"}},
     {"id": "mmbu", "topics": ["mllm"], "year": 2026, "title": "MMBU: A Massive Multi-modal Biomedical Understanding Benchmark to Probe the Perception Capabilities of Vision-Language Models", "authors": "Rohan D'Cunha, Alejandro Lozano, Xiaohan Sun, …, Jin Ye, Ming Hu, Zhongying Deng, Junjun He, …, Serena Yeung-Levy", "venue": "ECCV 2026", "links": {"Paper": "https://link.springer.com/chapter/10.1007/978-3-032-37556-8_32"}},
-    {"id": "rlvr", "selected": true, "rank": 2, "icon": "RLVR", "topics": ["other"], "year": 2026, "title": "Single-Rollout Hidden-State Dynamics for Training-Free RLVR Data Selection", "authors": "Jianghao Wu, Jianfei Cai, Weiqiang Wang, Jin Ye, Daniel F. Schmidt, Yasmeen George", "venue": "ICML 2026", "links": {"Paper": "https://proceedings.mlr.press/v306/wu26d.html", "Code": "https://github.com/JianghaoWu/SHIFT"}},
+    {"id": "rlvr", "selected": true, "rank": 2, "topics": ["other"], "year": 2026, "title": "Single-Rollout Hidden-State Dynamics for Training-Free RLVR Data Selection", "authors": "Jianghao Wu, Jianfei Cai, Weiqiang Wang, Jin Ye, Daniel F. Schmidt, Yasmeen George", "venue": "ICML 2026", "links": {"Paper": "https://proceedings.mlr.press/v306/wu26d.html", "Code": "https://github.com/JianghaoWu/SHIFT"}},
     {"id": "unimedvl", "topics": ["mllm", "gen"], "year": 2026, "title": "UniMedVL: Unifying Medical Multimodal Understanding and Generation through Observation-Knowledge-Analysis", "authors": "Junzhi Ning, Wei Li, Cheng Tang, …, Jin Ye, …, Ming Hu, Junjun He", "venue": "ICML 2026", "links": {"Paper": "https://arxiv.org/abs/2510.15710", "Code": "https://github.com/uni-medical/UniMedVL"}},
-    {"id": "evograph", "selected": true, "rank": 5, "icon": "EvoGraph", "topics": ["mllm"], "year": 2026, "title": "EvoGraph-R1: Self-Evolving Multimodal Knowledge Hypergraphs for Agentic Retrieval", "authors": "Jiashi Lin*, Changhong Jiang†, Xiangru Lin*, Ruifei Zhang, Xinyi Zhu, Jiyao Liu, Cheng Tang, Ye Du, Shujian Gao, Junzhi Ning, Lihao Liu, Ziyan Huang, Tianbin Li, Jin Ye, Junjun He", "venue": "CVPR 2026", "links": {"Paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Lin_EvoGraph-R1_Self-Evolving_Multimodal_Knowledge_Hypergraphs_for_Agentic_Retrieval_CVPR_2026_paper.html", "Project": "https://evograph-r1.github.io/", "Code": "https://github.com/ninjaX2o/EvoGraph-R1"}},
+    {"id": "evograph", "selected": true, "rank": 5, "topics": ["mllm"], "year": 2026, "title": "EvoGraph-R1: Self-Evolving Multimodal Knowledge Hypergraphs for Agentic Retrieval", "authors": "Jiashi Lin*, Changhong Jiang†, Xiangru Lin*, Ruifei Zhang, Xinyi Zhu, Jiyao Liu, Cheng Tang, Ye Du, Shujian Gao, Junzhi Ning, Lihao Liu, Ziyan Huang, Tianbin Li, Jin Ye, Junjun He", "venue": "CVPR 2026", "links": {"Paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Lin_EvoGraph-R1_Self-Evolving_Multimodal_Knowledge_Hypergraphs_for_Agentic_Retrieval_CVPR_2026_paper.html", "Project": "https://evograph-r1.github.io/", "Code": "https://github.com/ninjaX2o/EvoGraph-R1"}},
     {"id": "fullstack-mri", "topics": ["gen", "clinical"], "year": 2026, "title": "Virtual Full-stack Scanning of Brain MRI via Imputing Any Quantised Code", "authors": "Yicheng Wu, Tao Song, Zhonghua Wu, Jin Ye, Zongyuan Ge, Wenjia Bai, Zhaolin Chen, Jianfei Cai", "venue": "CVPR 2026", "links": {"Paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Wu_Virtual_Full-stack_Scanning_of_Brain_MRI_via_Imputing_Any_Quantised_CVPR_2026_paper.html"}},
     {"id": "ivq-cbm", "topics": ["other"], "year": 2026, "title": "Escaping Low-Rank Traps: Interpretable Visual Concept Learning via Implicit Vector Quantization", "authors": "Shujian Gao, Yuan Wang, Chenglong Ma, …, Tianbin Li, Jin Ye, Junjun He", "venue": "ICLR 2026", "links": {"Paper": "https://openreview.net/forum?id=9M2VrpAtR1", "Code": "https://github.com/Daryl-GSJ/IVQ-CBM"}},
     {"id": "medsegagent", "topics": ["seg", "mllm"], "year": 2026, "title": "MedSegAgent: A Universal and Scalable Multi-Agent System for Instructive Medical Image Segmentation", "authors": "Ziyan Huang, Haoyu Wang, Jin Ye, Yuanfeng Ji, Xiaowei Hu, Lihao Liu, Zhikai Yang, Wei Li, Ming Hu, Yanzhou Su, Tianbin Li, Yun Gu, Shaoting Zhang, Yu Qiao, Lixu Gu, Junjun He", "venue": "IEEE JBHI 2026", "links": {"Paper": "https://ieeexplore.ieee.org/document/11455620", "Code": "https://github.com/uni-medical/MedSegAgent", "Demo": "https://medseg.huangziyan97.com"}},
-    {"id": "gmai-vl", "selected": true, "rank": 6, "icon": "GMAI-VL", "topics": ["mllm"], "year": 2026, "title": "GMAI-VL & GMAI-VL-5.5M: A Large Vision-Language Model and a Comprehensive Multimodal Dataset Towards General Medical AI", "authors": "Tianbin Li*, Yanzhou Su*, Wei Li, Bin Fu, Zhe Chen, Ziyan Huang, Guoan Wang, Chenglong Ma, Ying Chen, Ming Hu, Yanjun Li, Pengcheng Chen, Shixiang Tang, Xiaowei Hu, Zhongying Deng, Yuanfeng Ji, Jin Ye†, Yu Qiao, Junjun He†", "venue": "AAAI 2026", "links": {"Paper": "https://ojs.aaai.org/index.php/AAAI/article/view/39485", "Code": "https://github.com/uni-medical/GMAI-VL", "Data": "https://huggingface.co/datasets/General-Medical-AI/GMAI-VL-5.5M"}},
-    {"id": "cib", "selected": true, "rank": 7, "icon": "CIB", "topics": ["clinical", "seg"], "year": 2025, "title": "New Multiple Sclerosis Lesion Segmentation via Calibrated Inter-patch Blending", "authors": "Jin Ye*, Son Duy Dao*, Yicheng Wu, Yasmeen George, Thanh Nguyen-Duc, Daniel F. Schmidt, Hengcan Shi†, Winston Chong, Jianfei Cai", "venue": "MICCAI 2025", "links": {"Paper": "https://papers.miccai.org/miccai-2025/0637-Paper0702.html", "Code": "https://github.com/Yejin0111/CIB"}},
+    {"id": "gmai-vl", "selected": true, "rank": 6, "topics": ["mllm"], "year": 2026, "title": "GMAI-VL & GMAI-VL-5.5M: A Large Vision-Language Model and a Comprehensive Multimodal Dataset Towards General Medical AI", "authors": "Tianbin Li*, Yanzhou Su*, Wei Li, Bin Fu, Zhe Chen, Ziyan Huang, Guoan Wang, Chenglong Ma, Ying Chen, Ming Hu, Yanjun Li, Pengcheng Chen, Shixiang Tang, Xiaowei Hu, Zhongying Deng, Yuanfeng Ji, Jin Ye†, Yu Qiao, Junjun He†", "venue": "AAAI 2026", "links": {"Paper": "https://ojs.aaai.org/index.php/AAAI/article/view/39485", "Code": "https://github.com/uni-medical/GMAI-VL", "Data": "https://huggingface.co/datasets/General-Medical-AI/GMAI-VL-5.5M"}},
+    {"id": "cib", "selected": true, "rank": 7, "topics": ["clinical", "seg"], "year": 2025, "title": "New Multiple Sclerosis Lesion Segmentation via Calibrated Inter-patch Blending", "authors": "Jin Ye*, Son Duy Dao*, Yicheng Wu, Yasmeen George, Thanh Nguyen-Duc, Daniel F. Schmidt, Hengcan Shi†, Winston Chong, Jianfei Cai", "venue": "MICCAI 2025", "links": {"Paper": "https://papers.miccai.org/miccai-2025/0637-Paper0702.html", "Code": "https://github.com/Yejin0111/CIB"}},
     {"id": "fpn-in-fpn", "topics": ["clinical", "seg"], "year": 2025, "title": "FPN-in-FPN: A Nested Multi-Scale Aggregation Network for Polyp Segmentation", "authors": "Jin Ye, Yanzhou Su, Yicheng Wu, Junjun He, Bohan Zhuang, Zhaolin Chen, Jianfei Cai†", "venue": "MICCAI 2025", "links": {"Paper": "https://papers.miccai.org/miccai-2025/0351-Paper4899.html", "Code": "https://github.com/Yejin0111/FPN-in-FPN"}},
     {"id": "progemu", "topics": ["gen"], "year": 2025, "title": "Towards Interpretable Counterfactual Generation via Multimodal Autoregression", "authors": "Chenglong Ma*, Yuanfeng Ji*, Jin Ye, Lu Zhang, Ying Chen, Tianbin Li, Mingjie Li, Junjun He†, Hongming Shan†", "venue": "MICCAI 2025", "links": {"Paper": "https://papers.miccai.org/miccai-2025/0940-Paper1872.html", "Project": "https://progemu.github.io/", "Code": "https://github.com/Masaaki-75/progemu"}},
     {"id": "retinalogos", "topics": ["gen"], "year": 2025, "title": "RetinaLogos: Fine-Grained Synthesis of High-Resolution Retinal Images Through Captions", "authors": "Junzhi Ning*, Cheng Tang*, Kaijing Zhou, Diping Song, Lihao Liu, Ming Hu, Wei Li, Huihui Xu, Yanzhou Su, Tianbin Li, Jiyao Liu, Jin Ye, Sheng Zhang, Yuanfeng Ji, Junjun He†", "venue": "MICCAI 2025", "links": {"Paper": "https://papers.miccai.org/miccai-2025/0778-Paper0673.html", "Code": "https://github.com/uni-medical/retina-text2cfp"}},
@@ -598,24 +431,24 @@ const site = {
     {"id": "a-eval", "topics": ["seg"], "year": 2025, "title": "A-Eval: A Benchmark for Cross-Dataset and Cross-Modality Evaluation of Abdominal Multi-Organ Segmentation", "authors": "Ziyan Huang*, Zhongying Deng*, Jin Ye*, Haoyu Wang*, Yanzhou Su, Tianbin Li, Hui Sun, Junlong Cheng, Jianpin Chen, Junjun He, Yun Gu, Shaoting Zhang, Lixu Gu†, Yu Qiao†", "venue": "Medical Image Analysis 2025", "links": {"Paper": "https://doi.org/10.1016/j.media.2025.103499", "Code": "https://github.com/uni-medical/A-Eval"}},
     {"id": "sam-med3d-tnnls", "topics": ["seg"], "year": 2025, "title": "SAM-Med3D: A Vision Foundation Model for General-Purpose Segmentation on Volumetric Medical Images", "authors": "Haoyu Wang, Sizheng Guo, Jin Ye, Zhongying Deng, Junlong Cheng, Tianbin Li, Jianpin Chen, Yanzhou Su, Ziyan Huang, Yiqing Shen, Bin Fu, Shaoting Zhang, Junjun He", "venue": "IEEE TNNLS 2025", "links": {"Paper": "https://doi.org/10.1109/TNNLS.2025.3586694", "Code": "https://github.com/uni-medical/SAM-Med3D"}},
     {"id": "unet-benchmark", "topics": ["seg"], "year": 2025, "title": "Revisiting Model Scaling with a U-Net Benchmark for 3D Medical Image Segmentation", "authors": "Ziyan Huang, Jin Ye, Haoyu Wang, Zhongying Deng, Zhikai Yang, Yanzhou Su, Jie Liu, Tianbin Li, Yun Gu, Shaoting Zhang, Yu Qiao, Lixu Gu, Junjun He", "venue": "Scientific Reports 2025", "links": {"Paper": "https://www.nature.com/articles/s41598-025-15617-1", "Code": "https://github.com/uni-medical/UNet-Benchmark"}},
-    {"id": "lumina-dimoo", "selected": true, "rank": 8, "icon": "Lumina", "topics": ["gen", "mllm"], "year": 2025, "title": "Lumina-DiMOO: An Omni Diffusion Large Language Model for Multi-Modal Generation and Understanding", "authors": "Yi Xin*, Qi Qin*, Siqi Luo, Kaiwen Zhu, …, Ming Hu, Jin Ye, Shenglong Ye, …, Bin Fu†, Xiaohong Liu†, Yu Qiao†, Yihao Liu†", "venue": "arXiv 2025", "links": {"Paper": "https://arxiv.org/abs/2510.06308", "Project": "https://synbol.github.io/Lumina-DiMOO/", "Code": "https://github.com/Alpha-VLLM/Lumina-DiMOO"}},
+    {"id": "lumina-dimoo", "selected": true, "rank": 8, "topics": ["gen", "mllm"], "year": 2025, "title": "Lumina-DiMOO: An Omni Diffusion Large Language Model for Multi-Modal Generation and Understanding", "authors": "Yi Xin*, Qi Qin*, Siqi Luo, Kaiwen Zhu, …, Ming Hu, Jin Ye, Shenglong Ye, …, Bin Fu†, Xiaohong Liu†, Yu Qiao†, Yihao Liu†", "venue": "arXiv 2025", "links": {"Paper": "https://arxiv.org/abs/2510.06308", "Project": "https://synbol.github.io/Lumina-DiMOO/", "Code": "https://github.com/Alpha-VLLM/Lumina-DiMOO"}},
     {"id": "meditok", "topics": ["gen", "mllm"], "year": 2025, "title": "Unified Medical Image Tokenizer for Autoregressive Synthesis and Understanding", "authors": "Chenglong Ma, Yuanfeng Ji, Jin Ye, Zilong Li, Chenhui Wang, Junzhi Ning, Wei Li, Lihao Liu, Qiushan Guo, Tianbin Li, Junjun He, Hongming Shan", "venue": "arXiv 2025", "links": {"Paper": "https://arxiv.org/abs/2505.19225", "Code": "https://github.com/Masaaki-75/meditok"}},
     {"id": "spine", "topics": ["other"], "year": 2025, "title": "SPINE: Token-Selective Test-Time Reinforcement Learning with Entropy-Band Regularization", "authors": "Jianghao Wu, Yasmeen George, Jin Ye, Yicheng Wu, Daniel F. Schmidt, Jianfei Cai", "venue": "arXiv 2025", "links": {"Paper": "https://arxiv.org/abs/2511.17938", "Code": "https://github.com/JianghaoWu/SPINE"}},
     {"id": "gmai-vl-r1", "topics": ["mllm"], "year": 2025, "title": "GMAI-VL-R1: Harnessing Reinforcement Learning for Multimodal Medical Reasoning", "authors": "Yanzhou Su, Tianbin Li, Jiyao Liu, Chenglong Ma, Junzhi Ning, Cheng Tang, Sibo Ju, Jin Ye, …, Junjun He", "venue": "arXiv 2025", "links": {"Paper": "https://arxiv.org/abs/2504.01886", "Code": "https://github.com/uni-medical/GMAI-VL-R1"}},
-    {"id": "gmai-mmbench", "selected": true, "rank": 9, "icon": "GMAI-MMBench", "topics": ["mllm"], "year": 2024, "title": "GMAI-MMBench: A Comprehensive Multimodal Evaluation Benchmark Towards General Medical AI", "authors": "Pengcheng Chen*, Jin Ye*†, Guoan Wang*, Yanjun Li, Zhongying Deng, Wei Li, Tianbin Li, Haodong Duan, Ziyan Huang, Yanzhou Su, Benyou Wang, Shaoting Zhang, Bin Fu, Jianfei Cai, Bohan Zhuang, Eric J. Seibel, Yu Qiao, Junjun He†", "venue": "NeurIPS 2024", "links": {"Paper": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ab7e02fd60e47e2a379d567f6b54f04e-Abstract-Datasets_and_Benchmarks_Track.html", "Project": "https://uni-medical.github.io/GMAI-MMBench.github.io/", "Code": "https://github.com/uni-medical/GMAI-MMBench", "Data": "https://huggingface.co/datasets/OpenGVLab/GMAI-MMBench"}},
-    {"id": "autopet", "selected": true, "rank": 10, "icon": "autoPET", "topics": ["seg", "clinical"], "year": 2024, "title": "Results from the autoPET Challenge on Fully Automated Lesion Segmentation in Oncologic PET/CT Imaging", "authors": "Sergios Gatidis†, Marcel Früh, Matthias P. Fabritius, Sijing Gu, Konstantin Nikolaou, Christian La Fougère, Jin Ye, Junjun He, Yige Peng, Lei Bi, et al.", "venue": "Nature Machine Intelligence 2024", "award": "1st place, autoPET 2022", "links": {"Paper": "https://www.nature.com/articles/s42256-024-00912-9", "Code": "https://github.com/Yejin0111/autoPET2022_Blackbean"}},
-    {"id": "sam-med3d-moe", "selected": true, "rank": 11, "icon": "SAM-MoE", "topics": ["seg"], "year": 2024, "title": "SAM-Med3D-MoE: Towards a Non-Forgetting Segment Anything Model via Mixture of Experts for 3D Medical Image Segmentation", "authors": "Guoan Wang*, Jin Ye*, Junlong Cheng, Tianbin Li, Zhaolin Chen, Jianfei Cai, Junjun He†, Bohan Zhuang†", "venue": "MICCAI 2024", "links": {"Paper": "https://papers.miccai.org/miccai-2024/667-Paper3979.html"}},
-    {"id": "sam-med3d", "selected": true, "rank": 12, "icon": "SAM-Med3D", "topics": ["seg"], "year": 2024, "title": "SAM-Med3D: Towards General-Purpose Segmentation Models for Volumetric Medical Images", "authors": "Haoyu Wang, Sizheng Guo, Jin Ye, Zhongying Deng, Junlong Cheng, Tianbin Li, Jianpin Chen, Yanzhou Su, Ziyan Huang, Yiqing Shen, Bin Fu, Shaoting Zhang, Junjun He†, Yu Qiao†", "venue": "ECCV Workshops 2024", "award": "Oral", "links": {"Paper": "https://link.springer.com/chapter/10.1007/978-3-031-91721-9_4", "Code": "https://github.com/uni-medical/SAM-Med3D", "Data": "https://huggingface.co/datasets/blueyo0/SA-Med3D-140K"}, "note": "950+ GitHub stars"},
+    {"id": "gmai-mmbench", "selected": true, "rank": 9, "topics": ["mllm"], "year": 2024, "title": "GMAI-MMBench: A Comprehensive Multimodal Evaluation Benchmark Towards General Medical AI", "authors": "Pengcheng Chen*, Jin Ye*†, Guoan Wang*, Yanjun Li, Zhongying Deng, Wei Li, Tianbin Li, Haodong Duan, Ziyan Huang, Yanzhou Su, Benyou Wang, Shaoting Zhang, Bin Fu, Jianfei Cai, Bohan Zhuang, Eric J. Seibel, Yu Qiao, Junjun He†", "venue": "NeurIPS 2024", "links": {"Paper": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ab7e02fd60e47e2a379d567f6b54f04e-Abstract-Datasets_and_Benchmarks_Track.html", "Project": "https://uni-medical.github.io/GMAI-MMBench.github.io/", "Code": "https://github.com/uni-medical/GMAI-MMBench", "Data": "https://huggingface.co/datasets/OpenGVLab/GMAI-MMBench"}},
+    {"id": "autopet", "selected": true, "rank": 10, "topics": ["seg", "clinical"], "year": 2024, "title": "Results from the autoPET Challenge on Fully Automated Lesion Segmentation in Oncologic PET/CT Imaging", "authors": "Sergios Gatidis†, Marcel Früh, Matthias P. Fabritius, Sijing Gu, Konstantin Nikolaou, Christian La Fougère, Jin Ye, Junjun He, Yige Peng, Lei Bi, et al.", "venue": "Nature Machine Intelligence 2024", "award": "1st place, autoPET 2022", "links": {"Paper": "https://www.nature.com/articles/s42256-024-00912-9", "Code": "https://github.com/Yejin0111/autoPET2022_Blackbean"}},
+    {"id": "sam-med3d-moe", "selected": true, "rank": 11, "topics": ["seg"], "year": 2024, "title": "SAM-Med3D-MoE: Towards a Non-Forgetting Segment Anything Model via Mixture of Experts for 3D Medical Image Segmentation", "authors": "Guoan Wang*, Jin Ye*, Junlong Cheng, Tianbin Li, Zhaolin Chen, Jianfei Cai, Junjun He†, Bohan Zhuang†", "venue": "MICCAI 2024", "links": {"Paper": "https://papers.miccai.org/miccai-2024/667-Paper3979.html"}},
+    {"id": "sam-med3d", "selected": true, "rank": 12, "topics": ["seg"], "year": 2024, "title": "SAM-Med3D: Towards General-Purpose Segmentation Models for Volumetric Medical Images", "authors": "Haoyu Wang, Sizheng Guo, Jin Ye, Zhongying Deng, Junlong Cheng, Tianbin Li, Jianpin Chen, Yanzhou Su, Ziyan Huang, Yiqing Shen, Bin Fu, Shaoting Zhang, Junjun He†, Yu Qiao†", "venue": "ECCV Workshops 2024", "award": "Oral", "links": {"Paper": "https://link.springer.com/chapter/10.1007/978-3-031-91721-9_4", "Code": "https://github.com/uni-medical/SAM-Med3D", "Data": "https://huggingface.co/datasets/blueyo0/SA-Med3D-140K"}, "note": "950+ GitHub stars"},
     {"id": "segbook", "topics": ["seg"], "year": 2024, "title": "SegBook: A Simple Baseline and Cookbook for Volumetric Medical Image Segmentation", "authors": "Jin Ye, Ying Chen, Yanjun Li, Haoyu Wang, Zhongying Deng, Ziyan Huang, Yanzhou Su, Chenglong Ma, Yuanfeng Ji, Junjun He", "venue": "arXiv 2024", "links": {"Paper": "https://arxiv.org/abs/2411.14525", "Code": "https://github.com/uni-medical/SegBook"}},
-    {"id": "sam-med2d", "selected": true, "rank": 13, "icon": "SAM-Med2D", "topics": ["seg"], "year": 2023, "title": "SAM-Med2D", "authors": "Junlong Cheng, Jin Ye, Zhongying Deng, Jianpin Chen, Tianbin Li, Haoyu Wang, Yanzhou Su, Ziyan Huang, Jilong Chen, Lei Jiang, Hui Sun, Junjun He, Shaoting Zhang, Min Zhu†, Yu Qiao†", "venue": "arXiv 2023", "links": {"Paper": "https://arxiv.org/abs/2308.16184", "Code": "https://github.com/OpenGVLab/SAM-Med2D", "Data": "https://huggingface.co/datasets/OpenGVLab/SA-Med2D-20M"}, "note": "1,100+ GitHub stars"},
+    {"id": "sam-med2d", "selected": true, "rank": 13, "topics": ["seg"], "year": 2023, "title": "SAM-Med2D", "authors": "Junlong Cheng, Jin Ye, Zhongying Deng, Jianpin Chen, Tianbin Li, Haoyu Wang, Yanzhou Su, Ziyan Huang, Jilong Chen, Lei Jiang, Hui Sun, Junjun He, Shaoting Zhang, Min Zhu†, Yu Qiao†", "venue": "arXiv 2023", "links": {"Paper": "https://arxiv.org/abs/2308.16184", "Code": "https://github.com/OpenGVLab/SAM-Med2D", "Data": "https://huggingface.co/datasets/OpenGVLab/SA-Med2D-20M"}, "note": "1,100+ GitHub stars"},
     {"id": "sa-med2d-20m", "topics": ["seg"], "year": 2023, "title": "SA-Med2D-20M Dataset: Segment Anything in 2D Medical Imaging with 20 Million Masks", "authors": "Jin Ye*, Junlong Cheng*, Jianpin Chen, Zhongying Deng, Tianbin Li, Haoyu Wang, Yanzhou Su, Ziyan Huang, Jilong Chen, Lei Jiang, Hui Sun, Min Zhu, Shaoting Zhang, Junjun He†, Yu Qiao†", "venue": "arXiv 2023", "links": {"Paper": "https://arxiv.org/abs/2311.11969", "Code": "https://github.com/OpenGVLab/SAM-Med2D", "Data": "https://huggingface.co/datasets/OpenGVLab/SA-Med2D-20M"}},
-    {"id": "stu-net", "selected": true, "rank": 14, "icon": "STU-Net", "topics": ["seg"], "year": 2023, "title": "STU-Net: Scalable and Transferable Medical Image Segmentation Models Empowered by Large-Scale Supervised Pre-training", "authors": "Ziyan Huang*, Haoyu Wang*, Zhongying Deng*, Jin Ye*, Yanzhou Su, Hui Sun, Junjun He, Yun Gu, Lixu Gu, Shaoting Zhang, Yu Qiao†", "venue": "arXiv 2023", "links": {"Paper": "https://arxiv.org/abs/2304.06716", "Code": "https://github.com/uni-medical/STU-Net"}},
+    {"id": "stu-net", "selected": true, "rank": 14, "topics": ["seg"], "year": 2023, "title": "STU-Net: Scalable and Transferable Medical Image Segmentation Models Empowered by Large-Scale Supervised Pre-training", "authors": "Ziyan Huang*, Haoyu Wang*, Zhongying Deng*, Jin Ye*, Yanzhou Su, Hui Sun, Junjun He, Yun Gu, Lixu Gu, Shaoting Zhang, Yu Qiao†", "venue": "arXiv 2023", "links": {"Paper": "https://arxiv.org/abs/2304.06716", "Code": "https://github.com/uni-medical/STU-Net"}},
     {"id": "polyp-revisit", "topics": ["clinical", "seg"], "year": 2023, "title": "Revisiting Feature Propagation and Aggregation in Polyp Segmentation", "authors": "Yanzhou Su, Yiqing Shen, Jin Ye, Junjun He, Jian Cheng", "venue": "MICCAI 2023", "links": {"Paper": "https://conferences.miccai.org/2023/papers/548-Paper2275.html"}},
-    {"id": "box-grained", "selected": true, "rank": 15, "icon": "AICity", "topics": ["other"], "year": 2022, "title": "Box-Grained Reranking Matching for Multi-Camera Multi-Target Tracking", "authors": "Xipeng Yang*, Jin Ye*†, Jincheng Lu*, Chenting Gong, Minyue Jiang, Xiangru Lin, Wei Zhang, Xiao Tan, Yingying Li, Xiaoqing Ye, Errui Ding", "venue": "CVPR Workshops 2022", "award": "1st place, AI City Challenge 2022", "links": {"Paper": "https://openaccess.thecvf.com/content/CVPR2022W/AICity/html/Yang_Box-Grained_Reranking_Matching_for_Multi-Camera_Multi-Target_Tracking_CVPRW_2022_paper.html", "Code": "https://github.com/Yejin0111/AICITY2022-Track1-MTMC"}},
+    {"id": "box-grained", "selected": true, "rank": 15, "topics": ["other"], "year": 2022, "title": "Box-Grained Reranking Matching for Multi-Camera Multi-Target Tracking", "authors": "Xipeng Yang*, Jin Ye*†, Jincheng Lu*, Chenting Gong, Minyue Jiang, Xiangru Lin, Wei Zhang, Xiao Tan, Yingying Li, Xiaoqing Ye, Errui Ding", "venue": "CVPR Workshops 2022", "award": "1st place, AI City Challenge 2022", "links": {"Paper": "https://openaccess.thecvf.com/content/CVPR2022W/AICity/html/Yang_Box-Grained_Reranking_Matching_for_Multi-Camera_Multi-Target_Tracking_CVPRW_2022_paper.html", "Code": "https://github.com/Yejin0111/AICITY2022-Track1-MTMC"}},
     {"id": "gspc", "topics": ["seg"], "year": 2021, "title": "Group Shift Pointwise Convolution for Volumetric Medical Image Segmentation", "authors": "Junjun He*, Jin Ye*, Cheng Li*, Diping Song, Wanli Chen, Shanshan Wang, Lixu Gu, Yu Qiao†", "venue": "MICCAI 2021", "links": {"Paper": "https://miccai2021.org/openaccess/paperlinks/2021/09/01/214-Paper1794.html"}},
     {"id": "dsanet", "topics": ["other"], "year": 2021, "title": "DSANet: Dynamic Segment Aggregation Network for Video-Level Representation Learning", "authors": "Wenhao Wu*†, Yuxiang Zhao*, Yanwu Xu, Xiao Tan, Dongliang He, Zhikang Zou, Jin Ye, Yingying Li, Mingde Yao, Zichao Dong, Yifeng Shi", "venue": "ACM MM 2021", "links": {"Paper": "https://doi.org/10.1145/3474085.3475344", "Code": "https://github.com/whwu95/DSANet"}},
     {"id": "asnet", "topics": ["other"], "year": 2021, "title": "Coarse to Fine: Domain Adaptive Crowd Counting via Adversarial Scoring Network", "authors": "Zhikang Zou*, Xiaoye Qu*, Pan Zhou†, Shuangjie Xu, Xiaoqing Ye, Wenhao Wu, Jin Ye", "venue": "ACM MM 2021", "links": {"Paper": "https://doi.org/10.1145/3474085.3475377"}},
-    {"id": "add-gcn", "selected": true, "rank": 16, "icon": "ADD-GCN", "topics": ["other"], "year": 2020, "title": "Attention-Driven Dynamic Graph Convolutional Network for Multi-Label Image Recognition", "authors": "Jin Ye*, Junjun He*, Xiaojiang Peng*, Wenhao Wu, Yu Qiao†", "venue": "ECCV 2020", "links": {"Paper": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/3822_ECCV_2020_paper.php", "Code": "https://github.com/Yejin0111/ADD-GCN"}, "note": "330+ citations"},
+    {"id": "add-gcn", "selected": true, "rank": 16, "topics": ["other"], "year": 2020, "title": "Attention-Driven Dynamic Graph Convolutional Network for Multi-Label Image Recognition", "authors": "Jin Ye*, Junjun He*, Xiaojiang Peng*, Wenhao Wu, Yu Qiao†", "venue": "ECCV 2020", "links": {"Paper": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/3822_ECCV_2020_paper.php", "Code": "https://github.com/Yejin0111/ADD-GCN"}, "note": "330+ citations"},
     {"id": "dcnet", "topics": ["clinical"], "year": 2020, "title": "Dense Correlation Network for Automated Multi-Label Ocular Disease Detection with Paired Color Fundus Photographs", "authors": "Cheng Li, Jin Ye, Junjun He, Shanshan Wang, Yu Qiao, Lixu Gu", "venue": "ISBI 2020", "links": {"Paper": "https://ieeexplore.ieee.org/document/9098340"}},
     {"id": "odir-fusion", "topics": ["clinical"], "year": 2020, "title": "Classification of Ocular Diseases Employing Attention-Based Unilateral and Bilateral Feature Weighting and Fusion", "authors": "Junjun He, Cheng Li, Jin Ye, Shanshan Wang, Yu Qiao, Lixu Gu", "venue": "ISBI 2020", "links": {"Paper": "https://ieeexplore.ieee.org/document/9098525"}},
     {"id": "vtsa", "topics": ["other"], "year": 2019, "title": "Visual-Textual Sentiment Analysis in Product Reviews", "authors": "Jin Ye, Xiaojiang Peng, Yu Qiao, Hao Xing, Junli Li, Rongrong Ji", "venue": "ICIP 2019", "links": {"Paper": "https://ieeexplore.ieee.org/document/8802992"}}
@@ -698,14 +531,21 @@ if (site.news.length > site.newsVisible) {
 
 // Papers
 const resources = p => Object.entries(p.links || {}).map(([k, u]) => `<a href="${u}">${k}${arrow}</a>`).join("");
+// Phones show a short venue badge in place of the figure.
+const badge = v => {
+  const short = { "Under review at Nature Biomedical Engineering": "Nat. BME", "Nature Cancer": "Nat. Cancer", "Nature Machine Intelligence": "Nat. MI", "ECCV Workshops": "ECCVW", "CVPR Workshops": "CVPRW" };
+  const m = v.match(/^(.*?)\s*(\d{4})?$/), name = m[1], yr = m[2] || (v.startsWith("Under review") ? "review" : "");
+  const journal = /^(Nature|Under review|IEEE|Medical|Scientific)/.test(name);
+  return `<span class="badge${journal ? " journal" : ""}" aria-hidden="true"><b>${esc(short[name] || name)}</b><small>${yr}</small></span>`;
+};
 const row = p => {
   const main = p.links && (p.links.Paper || p.links.Project);
   const title = main ? `<a href="${main}">${esc(p.title)}</a>` : esc(p.title);
   const res = resources(p);
   return `<article id="pub-${p.id}">
-    <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${p.icon}"/></svg>
-    <div><h3>${title}</h3><p class="authors">${authors(shortAuthors(p.authors))}</p></div>
-    <div class="meta"><span class="venue">${esc(p.venue)}</span>${p.award ? `<span class="honor">${esc(p.award)}</span>` : ""}${p.note ? `<span class="pnote">${esc(p.note)}</span>` : ""}${res ? `<span class="resources">${res}</span>` : ""}</div>
+    ${main ? `<a class="thumb" href="${main}" tabindex="-1" aria-hidden="true">` : `<span class="thumb" aria-hidden="true">`}<img src="images/pubs/${p.id}.jpg" alt="" loading="lazy">${main ? "</a>" : "</span>"}
+    ${badge(p.venue)}<div><h3>${title}</h3><p class="authors">${authors(shortAuthors(p.authors))}</p></div>
+    <div class="meta"><span class="venue${p.venue.startsWith("Under review") ? "" : " dup"}">${esc(p.venue)}</span>${p.award ? `<span class="honor">${esc(p.award)}</span>` : ""}${p.note ? `<span class="pnote">${esc(p.note)}</span>` : ""}${res ? `<span class="resources">${res}</span>` : ""}</div>
   </article>`;
 };
 const picked = site.publications.filter(p => p.selected).sort((a, b) => a.rank - b.rank);
