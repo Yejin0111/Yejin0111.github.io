@@ -291,9 +291,8 @@ a.thumb:hover { border-color: var(--accent) }
     </div>
     <p class="topic">I work on multimodal foundation models, generative models and AI agents, with a focus on medicine.</p>
     <div class="reach">
-      <a href="mailto:jin.ye@monash.edu">jin.ye@monash.edu</a>
-      <a href="mailto:eugene.j.yonng@gmail.com">eugene.j.yonng@gmail.com</a>
       <div class="social">
+        <a href="mailto:eugene.j.yonng@gmail.com" title="eugene.j.yonng@gmail.com">Email</a>
         <a href="https://scholar.google.com/citations?user=UFBrJOAAAAAJ&amp;hl=en">Google Scholar</a>
         <a href="https://github.com/Yejin0111">GitHub</a>
         <a href="https://www.linkedin.com/in/jin-ye-037a4729b/">LinkedIn</a>
@@ -375,7 +374,7 @@ const site = {
   seeking: "I'm looking for full-time research roles starting in 2027.",
 
   bio: [
-    `I'm a PhD candidate in the Department of Data Science and AI at Monash University, advised by <a href="https://jianfei-cai.github.io/">Prof. Jianfei Cai</a>, <a href="https://www.drzchen.com/">A/Prof. Zhaolin Chen</a> and <a href="https://bohanzhuang.github.io/">Dr. Bohan Zhuang</a>. My thesis is on bridging the data scarcity gap in medical image analysis: I built <a href="#pub-vidvol">VidVol</a>, which adapts a video diffusion model to generate paired 3D images and masks on a single GPU, and <a href="#pub-radworld">RadWorld</a>, a 3D world foundation model pretrained on 232K CT and MRI scans. Alongside my PhD, I'm a Research Intern at TikTok, where I built a sticker risk-screening model that now runs in production.`,
+    `I'm a PhD candidate in the Department of Data Science and AI at Monash University, advised by <a href="https://jianfei-cai.github.io/">Prof. Jianfei Cai</a>, <a href="https://www.drzchen.com/">A/Prof. Zhaolin Chen</a> and <a href="https://bohanzhuang.github.io/">Dr. Bohan Zhuang</a>. My thesis is on bridging the data scarcity gap in medical image analysis. For example, <a href="#pub-vidvol">VidVol</a> (AAAI 2027) adapts a pretrained video diffusion model to generate paired 3D images and segmentation masks, trained on a single GPU in under a day. Alongside my PhD, I'm a Research Intern at TikTok, where I built a sticker risk-screening model that now runs in production.`,
     `Previously, I co-founded the <a href="https://github.com/uni-medical">General Medical AI group</a> at Shanghai AI Laboratory and grew it into a team of 10+. I led the vision-language model GMAI-VL, the benchmark GMAI-MMBench, and the SAM-Med segmentation foundation models, and mentored projects including Lumina-DiMOO, SlideChat, EvoGraph-R1 and <a href="https://github.com/uni-medical/MedSegAgent">MedSegAgent</a>. Before that, I was a Senior R&amp;D Engineer at Baidu, putting detection models into production in Baidu Maps.`,
     `My work has 4,100+ citations (h-index 30), with papers in <i>Nature Cancer</i>, <i>Nature Machine Intelligence</i>, ICML, NeurIPS, CVPR and EMNLP, and first places in seven international challenges.`
   ],
@@ -407,8 +406,7 @@ const site = {
 
 
   publications: [
-    {"id": "radworld", "selected": true, "rank": 0, "topics": ["gen"], "year": 2026, "title": "A World Foundation Model for 3D Tomographic Medical Imaging", "authors": "Jin Ye*, Chenglong Ma*, Lu Zhang*, Yanzhou Su, Jiyao Liu, Wei Li, Yicheng Wu, Zhihao Chen, Yirong Chen, Hongming Shan, Zhaolin Chen, Bohan Zhuang, Yu Qiao, Junjie Zhang, Junjun He†, Jianfei Cai†, Yuanfeng Ji†", "venue": "Under review at Nature Biomedical Engineering", "links": {"Project": "https://yejin0111.github.io/RadWorld-homepage/"}},
-    {"id": "vidvol", "selected": true, "rank": 1, "topics": ["gen", "seg"], "year": 2026, "title": "Adapting Video Foundation Models for 3D Medical Image-Mask Generation", "authors": "Jin Ye, et al.", "venue": "AAAI 2027", "links": {}},
+    {"id": "vidvol", "selected": true, "rank": 1, "topics": ["gen", "seg"], "year": 2026, "title": "Adapting Video Foundation Models for 3D Medical Image-Mask Generation", "authors": "Jin Ye, Zehui Liao, Yicheng Wu, Jianghao Wu, Junjun He, Bohan Zhuang, Zhaolin Chen, Jianfei Cai†", "venue": "AAAI 2027", "links": {"Code": "https://github.com/Yejin0111/VidVol"}},
     {"id": "iqa", "selected": true, "rank": 3, "topics": ["mllm"], "year": 2026, "title": "Can MLLMs Perceive and Describe Medical Image Quality Beyond Scores?", "authors": "Jiyao Liu*, Jinjie Wei*, Wanying Qu, Chenglong Ma, Junzhi Ning, Yunheng Li, Ying Chen, Jiafan Zhang, Pengcheng Chen, Xin Gao, Ming Hu, Xin Wang, Shujian Gao, Dingkang Yang, Zhongying Deng, Jin Ye, Lihao Liu†, Junjun He†, Ningsheng Xu", "venue": "EMNLP 2026", "award": "Outstanding Paper Award", "links": {"Paper": "https://aclanthology.org/2026.emnlp-main.1129/", "Code": "https://github.com/liujiyaoFDU/MedQ-Bench", "Data": "https://huggingface.co/datasets/jiyaoliufd/MedQ-Bench"}},
     {"id": "slidechat-nc", "selected": true, "rank": 4, "topics": ["mllm"], "year": 2026, "title": "SlideChat is a multimodal generative artificial intelligence assistant for whole-slide computational pathology across cancer types", "authors": "Ying Chen*, Chenglong Ma*, Qiongqiong Li, Fang Yan, Yirong Chen, Tianbin Li, Jin Ye, Ming Hu, Yuxiang Lin, Yanjun Li, Guoan Wang, Huihui Xu, Hui Dong, Xiang Wang, Xiaoxiao Xu, Yanyan Zhou, Xia Zhu, Sen Yang, Xiyue Wang, Lu Zhang, Yu Qiao, Rongshan Yu†, Junjun He†, Yuanfeng Ji†", "venue": "Nature Cancer 2026", "links": {"Paper": "https://www.nature.com/articles/s43018-026-01220-4", "Project": "https://uni-medical.github.io/SlideChat.github.io/", "Code": "https://github.com/uni-medical/SlideChat", "Data": "https://huggingface.co/datasets/General-Medical-AI/SlideChat"}},
     {"id": "medvtok", "topics": ["gen", "mllm"], "year": 2026, "title": "MedVTok: A General-Purpose Medical Visual Tokenizer", "authors": "Chenglong Ma, Yuanfeng Ji, Junzhi Ning, …, Jin Ye, Ming Hu, Junjun He, Hongming Shan", "venue": "NeurIPS 2026", "links": {"Paper": "https://arxiv.org/abs/2610.35842", "Code": "https://github.com/Masaaki-75/medvtok"}},
@@ -496,10 +494,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const authors = s => esc(s).replace(/Jin Ye([*†]*)/g, "<b>Jin Ye$1</b>");
 // Long author lists keep the first and last authors, the equal-contribution leads, Jin Ye and the corresponding authors,
-// with "…" for the gaps, as in the CV. Short lists stay whole.
+// with "…" for the gaps, as in the CV. Lists of up to eight names stay whole.
 function shortAuthors(list) {
   const names = list.split(", ");
-  if (names.length <= 6) return list;
+  if (names.length <= 8) return list;
   const keep = names.map((n, i) => i === 0 || i === names.length - 1 || (n.includes("*") && names.slice(0, i).every(m => m.includes("*")))
     || n.startsWith("Jin Ye") || n.includes("†") || n === "et al.");
   const out = [];
@@ -533,9 +531,9 @@ if (site.news.length > site.newsVisible) {
 const resources = p => Object.entries(p.links || {}).map(([k, u]) => `<a href="${u}">${k}${arrow}</a>`).join("");
 // Phones show a short venue badge in place of the figure.
 const badge = v => {
-  const short = { "Under review at Nature Biomedical Engineering": "Nat. BME", "Nature Cancer": "Nat. Cancer", "Nature Machine Intelligence": "Nat. MI", "ECCV Workshops": "ECCVW", "CVPR Workshops": "CVPRW" };
-  const m = v.match(/^(.*?)\s*(\d{4})?$/), name = m[1], yr = m[2] || (v.startsWith("Under review") ? "review" : "");
-  const journal = /^(Nature|Under review|IEEE|Medical|Scientific)/.test(name);
+  const short = { "Nature Cancer": "Nat. Cancer", "Nature Machine Intelligence": "Nat. MI", "ECCV Workshops": "ECCVW", "CVPR Workshops": "CVPRW" };
+  const m = v.match(/^(.*?)\s*(\d{4})?$/), name = m[1], yr = m[2] || "";
+  const journal = /^(Nature|IEEE|Medical|Scientific)/.test(name);
   return `<span class="badge${journal ? " journal" : ""}" aria-hidden="true"><b>${esc(short[name] || name)}</b><small>${yr}</small></span>`;
 };
 const row = p => {
@@ -545,7 +543,7 @@ const row = p => {
   return `<article id="pub-${p.id}">
     ${main ? `<a class="thumb" href="${main}" tabindex="-1" aria-hidden="true">` : `<span class="thumb" aria-hidden="true">`}<img src="images/pubs/${p.id}.jpg" alt="" loading="lazy">${main ? "</a>" : "</span>"}
     ${badge(p.venue)}<div><h3>${title}</h3><p class="authors">${authors(shortAuthors(p.authors))}</p></div>
-    <div class="meta"><span class="venue${p.venue.startsWith("Under review") ? "" : " dup"}">${esc(p.venue)}</span>${p.award ? `<span class="honor">${esc(p.award)}</span>` : ""}${p.note ? `<span class="pnote">${esc(p.note)}</span>` : ""}${res ? `<span class="resources">${res}</span>` : ""}</div>
+    <div class="meta"><span class="venue dup">${esc(p.venue)}</span>${p.award ? `<span class="honor">${esc(p.award)}</span>` : ""}${p.note ? `<span class="pnote">${esc(p.note)}</span>` : ""}${res ? `<span class="resources">${res}</span>` : ""}</div>
   </article>`;
 };
 const picked = site.publications.filter(p => p.selected).sort((a, b) => a.rank - b.rank);
